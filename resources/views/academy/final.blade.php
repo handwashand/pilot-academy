@@ -15,6 +15,13 @@
         <h1 class="text-2xl sm:text-3xl font-extrabold text-navy mt-2">{{ __t('academy.final.heading') }}</h1>
         <p class="text-slate-500 mt-1">{{ $course->translated('title') }}</p>
 
+        @if($staffPreview ?? false)
+            <div class="mt-5 rounded-2xl border border-amber-200 bg-amber-50 px-5 py-4 text-amber-900" role="status" data-staff-preview>
+                <div class="font-bold">{{ __t('academy.final.staff_preview_title') }}</div>
+                <p class="text-sm mt-1">{{ __t('academy.final.staff_preview_body') }}</p>
+            </div>
+        @endif
+
         {{-- Result banner (after a submitted attempt) --}}
         @if($result)
             <div class="mt-5 rounded-2xl border px-5 py-4 {{ $result['passed'] ? 'bg-green-50 border-green-200 text-green-800' : 'bg-amber-50 border-amber-200 text-amber-900' }}">
@@ -121,13 +128,6 @@
                     </ul>
                 </div>
 
-                @auth
-                    @if(auth()->user()->canManageCourse($course))
-                        <div class="rounded-xl bg-violet-50 border border-violet-200 text-violet-800 px-5 py-3 mb-4 text-sm">
-                            <strong>{{ __t('academy.final.staff_preview') }}</strong> {{ __t('academy.final.staff_preview_body') }}
-                        </div>
-                    @endif
-                @endauth
 
                 <form method="POST" action="{{ route('academy.final.start', $course) }}" class="space-y-4">
                     @csrf

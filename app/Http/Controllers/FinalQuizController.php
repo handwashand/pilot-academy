@@ -20,9 +20,17 @@ class FinalQuizController extends Controller
         $user = $request->user();
         $state = $this->state($request, $course, $user);
 
+        // Staff may open the quiz without finishing the course (to check it);
+        // say so on the page, so it is never mistaken for the student's view.
+        $staffPreview = $user
+            && in_array($state['mode'], ['prestart', 'active', 'exhausted'], true)
+            && $user->canManageCourse($course)
+            && ! $course->isCompletedBy($user);
+
         return view('academy.final', [
             'course' => $course,
             'state' => $state,
+            'staffPreview' => $staffPreview,
         ]);
     }
 

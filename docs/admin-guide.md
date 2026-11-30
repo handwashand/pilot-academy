@@ -308,6 +308,11 @@ Open the public site (your address *without* `/admin`), go to the course, and fi
 
 > As an admin you can also open a **draft** course on the public site to preview
 > it — a yellow bar reminds you students cannot see it yet.
+>
+> You can also open the **Final quiz** without finishing the lessons. An amber
+> bar, **Preview: you haven't finished this course**, reminds you that students
+> only reach it after passing every lesson. Passing it still issues a real
+> certificate to your account.
 
 ### Step 6 · The certificate
 

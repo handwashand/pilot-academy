@@ -52,8 +52,32 @@ class FinalQuizAdminBypassTest extends TestCase
             ->get(route('academy.final.show', $course))
             ->assertStatus(200)
             ->assertSee('Full name for your certificate')
-            ->assertSee('Staff preview')
+            ->assertSee("Preview: you haven't finished this course")
             ->assertDontSee('Complete all lessons');
+    }
+
+    public function test_the_preview_banner_stays_while_an_admin_answers(): void
+    {
+        $course = Course::first();
+        $admin = $this->admin();
+
+        $this->actingAs($admin)->post(route('academy.final.start', $course), ['certificate_name' => 'Pilot Admin']);
+
+        $this->actingAs($admin)->get(route('academy.final.show', $course))
+            ->assertSee("Preview: you haven't finished this course");
+    }
+
+    public function test_an_admin_who_finished_the_course_sees_no_preview_banner(): void
+    {
+        $course = Course::first();
+        $admin = $this->admin();
+        foreach ($course->publishedLessons()->pluck('lessons.id') as $id) {
+            $admin->completedLessons()->attach($id, ['completed_at' => now()]);
+        }
+
+        $this->actingAs($admin)->get(route('academy.final.show', $course))
+            ->assertSee('Full name for your certificate')
+            ->assertDontSee('data-staff-preview', false);
     }
 
     public function test_admin_can_pass_and_get_a_certificate_without_lessons(): void
@@ -92,6 +116,7 @@ class FinalQuizAdminBypassTest extends TestCase
             ->get(route('academy.final.show', $course))
             ->assertStatus(200)
             ->assertSee('Complete all lessons')
-            ->assertDontSee('Full name for your certificate');
+            ->assertDontSee('Full name for your certificate')
+            ->assertDontSee('data-staff-preview', false);
     }
 }

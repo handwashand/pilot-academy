@@ -460,6 +460,25 @@ Newest first.
 
 Newest first. Add to this every time.
 
+### 2026-11-30 — Staff final-quiz preview made visible
+
+An admin reported starting a final quiz without finishing the course. Not a
+bug: `Course::finalQuizUnlockedFor()` lets anyone who `canManageCourse()` in,
+on purpose, and students are still gated (server-side, in `state()`). The
+small violet "Staff preview." note was only on the start screen and was easy
+to miss. `FinalQuizController::show()` now passes `$staffPreview` (staff,
+course not finished, mode `prestart`/`active`/`exhausted`) and `final.blade.php`
+shows one amber banner at the top (`data-staff-preview`). The old note and the
+`academy.final.staff_preview` key were removed; `staff_preview_title` is new
+(six languages), and `staff_preview_body` keeps its old wording. Staff
+attempts still issue real certificates (owner's choice not to change that).
+
+**Verified (run):** `FinalQuizAdminBypassTest` (2 new: banner while
+answering, none once the admin has finished the course; student sees none)
+with the final-quiz, translation, grant, smoke and next-step suites: 85
+passed. Pint clean. **Not run:** a browser check. **Not done:** the five
+translated admin guides.
+
 ### 2026-11-30 — Designed error pages: 403, 419, 429, 500, 503
 
 Mockup approved on a Claude design canvas ("Error pages"). **Production

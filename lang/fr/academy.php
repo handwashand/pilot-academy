@@ -187,6 +187,7 @@ return [
 
     'final' => [
         'heading' => 'Quiz final',
+        'staff_preview_title' => 'Aperçu : vous n\'avez pas terminé ce cours',
         'passed' => 'Réussi 🎉',
         'not_passed' => 'Pas encore réussi',
         'you_answered' => 'Vous avez répondu correctement à :score questions sur :total (:percent %).',
@@ -203,7 +204,6 @@ return [
         'question_count' => ':count question, tirée au hasard.|:count questions, tirées au hasard.',
         'pass_needed' => 'Il faut :percent % ou plus pour réussir.',
         'unlimited' => 'Tentatives illimitées — chacune tire une nouvelle série de questions.',
-        'staff_preview' => 'Aperçu équipe.',
         'staff_preview_body' => 'Comme vous gérez ce cours, vous pouvez passer son quiz final sans terminer les leçons. Un vrai certificat sera délivré à votre compte.',
         'certificate_name' => 'Nom complet pour votre certificat',
         'certificate_name_help' => 'Ce nom sera imprimé tel quel sur votre certificat.',

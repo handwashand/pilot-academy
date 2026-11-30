@@ -186,6 +186,7 @@ return [
 
     'final' => [
         'heading' => 'Teste final',
+        'staff_preview_title' => 'Pré-visualização: você não concluiu este curso',
         'passed' => 'Aprovado 🎉',
         'not_passed' => 'Ainda não aprovado',
         'you_answered' => 'Você acertou :score de :total (:percent%).',
@@ -202,7 +203,6 @@ return [
         'question_count' => ':count pergunta, sorteada aleatoriamente.|:count perguntas, sorteadas aleatoriamente.',
         'pass_needed' => 'Você precisa de :percent% ou mais para ser aprovado.',
         'unlimited' => 'Tentativas ilimitadas — cada uma sorteia um novo conjunto de perguntas.',
-        'staff_preview' => 'Pré-visualização da equipe.',
         'staff_preview_body' => 'Como você gerencia este curso, pode fazer o teste final sem concluir as aulas. Um certificado real será emitido para sua conta.',
         'certificate_name' => 'Nome completo para o certificado',
         'certificate_name_help' => 'Este nome será impresso exatamente assim no seu certificado.',
