@@ -460,6 +460,36 @@ Newest first.
 
 Newest first. Add to this every time.
 
+### 2026-11-30 — Designed error pages: 403, 419, 429, 500, 503
+
+Mockup approved on a Claude design canvas ("Error pages"). **Production
+never shows the app's error pages:** nginx answers every 404 with its own
+page (`fastcgi_intercept_errors` is on), even for app routes. The fix is
+server config, written up in the owner's Downloads
+(`pilot-academy-server-hardening.txt`, second section); until the system
+admin applies it, none of this is visible on production.
+
+- `errors/403`, `419`, `429` extend `academy.layout` and share
+  `errors/partials/message.blade.php` (the 404's look: icon tile, code,
+  heading, sentence, 44px buttons). 403 offers Log in to guests only; 419's
+  main button goes back (`url()->previous()`).
+- `errors/500` and `503` use `errors/partials/standalone.blade.php`: no
+  database, no `__t()` (plain `__()` from the lang files), inline CSS, no
+  Vite. **The global view composer in `AppServiceProvider` skips those
+  views**: it queried the languages table for every view, so a database
+  outage would have crashed the 500 page itself.
+- **Trap avoided:** do not name a view `errors/minimal` (or `layout`):
+  Laravel's own 401/402 pages extend `errors::minimal`, and the app's
+  `resources/views/errors` wins that lookup. `test_laravels_own_pages_still_render`
+  pins it.
+- Strings `academy.errors.*` in six languages.
+
+**Verified (run):** `ErrorPagesTest` (9: each code renders its page, 500
+and 503 make no queries, 500 in Russian, Laravel's 401 still renders) with
+the translation, account-menu, help, panel-translation, smoke and home
+suites: 76 passed; `view:cache` compiles every view. **Not run:** a browser
+check of the new pages, and the full suite.
+
 ### 2026-11-26 — Deploy checked; Sentry cleared; Descript Cancel; production fixes
 
 **Deploy.** The server had a local edit to `AppServiceProvider.php` since

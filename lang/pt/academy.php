@@ -436,4 +436,15 @@ return [
         'home' => 'Ir para o início',
         'courses' => 'Ver cursos',
     ],
+
+    'errors' => [
+        'forbidden' => ['title' => 'Sem acesso — Pilot Academy', 'heading' => 'Esta página não está aberta para você', 'body' => 'Ela pertence a outra conta ou a outra função. Entre com a conta certa ou volte para o início.'],
+        'expired' => ['title' => 'Página expirada — Pilot Academy', 'heading' => 'Sua página expirou', 'body' => 'Ela ficou aberta por muito tempo, então a interrompemos para sua segurança. Volte, recarregue a página e tente de novo.'],
+        'too_many' => ['title' => 'Tentativas demais — Pilot Academy', 'heading' => 'Tentativas demais', 'body' => 'Aguarde um minuto e tente de novo.'],
+        'server' => ['title' => 'Algo deu errado — Pilot Academy', 'heading' => 'Algo deu errado do nosso lado', 'body' => 'Já fomos avisados automaticamente. Seu progresso está seguro. Tente de novo em instantes.'],
+        'maintenance' => ['title' => 'Atualizando — Pilot Academy', 'heading' => 'Estamos atualizando a academia', 'body' => 'Voltamos em poucos minutos. Seu progresso e seus certificados estão salvos.'],
+        'log_in' => 'Entrar',
+        'go_back' => 'Voltar e tentar de novo',
+        'try_again' => 'Tentar de novo',
+    ],
 ];

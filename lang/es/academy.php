@@ -436,4 +436,15 @@ return [
         'home' => 'Ir al inicio',
         'courses' => 'Ver cursos',
     ],
+
+    'errors' => [
+        'forbidden' => ['title' => 'Sin acceso — Pilot Academy', 'heading' => 'Esta página no está disponible para ti', 'body' => 'Pertenece a otra cuenta o a otro rol. Inicia sesión con la cuenta correcta o vuelve al inicio.'],
+        'expired' => ['title' => 'Página caducada — Pilot Academy', 'heading' => 'Tu página ha caducado', 'body' => 'Estuvo abierta mucho tiempo, así que la detuvimos por tu seguridad. Vuelve atrás, recarga la página e inténtalo de nuevo.'],
+        'too_many' => ['title' => 'Demasiados intentos — Pilot Academy', 'heading' => 'Demasiados intentos', 'body' => 'Espera un minuto y vuelve a intentarlo.'],
+        'server' => ['title' => 'Algo salió mal — Pilot Academy', 'heading' => 'Algo salió mal por nuestra parte', 'body' => 'Ya nos ha llegado el aviso automáticamente. Tu progreso está a salvo. Inténtalo de nuevo en un momento.'],
+        'maintenance' => ['title' => 'Actualizando — Pilot Academy', 'heading' => 'Estamos actualizando la academia', 'body' => 'Volveremos en unos minutos. Tu progreso y tus certificados están guardados.'],
+        'log_in' => 'Iniciar sesión',
+        'go_back' => 'Volver e intentarlo de nuevo',
+        'try_again' => 'Intentar de nuevo',
+    ],
 ];

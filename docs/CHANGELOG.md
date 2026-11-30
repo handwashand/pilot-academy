@@ -26,6 +26,8 @@ Add a new entry here whenever something visible to admins or students changes.
 
 ### Added
 
+- **Friendly error pages** (30 November 2026). When something goes wrong, students now see a page in the academy's style and in their own language, with a way back, instead of a bare technical page: no access (403), a page that timed out (419), too many tries (429), an error on our side (500) and updating (503), next to the existing page-not-found (404). On production the server's web configuration must also be changed before these show.
+
 - **Make a finished video translation again.** On a lesson, **Make again** redoes a finished Descript dub, for example after a wording fix. Students see the original video until the new one is done, and that language is paid for again.
 - **Cancel a video translation that is still under way.** On a lesson or a course, **Cancel translations** stops the Descript languages you tick, so you can do one language at a time. What Descript has already started is not recalled, but nothing after it starts; a cancelled language can be asked for again later.
 - **Renaming a course or lesson no longer breaks its links.** Change a course's or lesson's slug and every old link — shared, bookmarked or in an email — is sent on to the new address, with the rest of the link kept. The introduction course's old address, used briefly today, forwards too.

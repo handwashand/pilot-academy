@@ -450,4 +450,15 @@ return [
         'home' => 'Go to Home',
         'courses' => 'Browse courses',
     ],
+
+    'errors' => [
+        'forbidden' => ['title' => 'No access — Pilot Academy', 'heading' => 'This page isn\'t open to you', 'body' => 'It belongs to another account or role. Sign in with the right account, or head back home.'],
+        'expired' => ['title' => 'Page timed out — Pilot Academy', 'heading' => 'Your page timed out', 'body' => 'It was open a long time, so for your safety we stopped it. Go back, reload the page and try again.'],
+        'too_many' => ['title' => 'Too many tries — Pilot Academy', 'heading' => 'Too many tries', 'body' => 'Please wait a minute, then try again.'],
+        'server' => ['title' => 'Something went wrong — Pilot Academy', 'heading' => 'Something went wrong on our side', 'body' => 'We\'ve been told about it automatically. Your progress is safe. Try again in a moment.'],
+        'maintenance' => ['title' => 'Updating — Pilot Academy', 'heading' => 'We\'re updating the academy', 'body' => 'We\'ll be back in a few minutes. Your progress and certificates are saved.'],
+        'log_in' => 'Log in',
+        'go_back' => 'Go back and try again',
+        'try_again' => 'Try again',
+    ],
 ];

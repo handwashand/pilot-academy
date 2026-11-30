@@ -42,6 +42,11 @@ class AppServiceProvider extends ServiceProvider
         });
 
         View::composer('*', function ($view): void {
+            // The 500 and 503 pages must render with the database down.
+            if (in_array($view->name(), ['errors.500', 'errors.503', 'errors.partials.standalone'], true)) {
+                return;
+            }
+
             $translator = app(Translator::class);
 
             $view->with('locale', [
