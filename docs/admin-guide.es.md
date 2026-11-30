@@ -290,6 +290,11 @@ Abre el sitio público (tu dirección *sin* `/admin`), ve al curso y termina las
 
 > Como administrador también puedes abrir un curso en **borrador** en el sitio
 > para previsualizarlo: una barra amarilla te recuerda que los estudiantes aún no pueden verlo.
+>
+> También puedes abrir el **Examen final** sin terminar las lecciones. Una barra
+> ámbar, **Vista previa: no has terminado este curso**, te recuerda que los
+> estudiantes solo llegan a él después de aprobar todas las lecciones. Aprobarlo
+> emite igualmente un certificado real a tu cuenta.
 
 ### Paso 6 · El certificado
 

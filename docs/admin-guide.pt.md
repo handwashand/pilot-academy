@@ -286,6 +286,11 @@ Abra o site público (o seu endereço *sem* `/admin`), vá ao curso e conclua as
 
 > Como administrador, você também pode abrir no site um curso em **rascunho** para
 > pré-visualizá-lo — uma barra amarela lembra que os alunos ainda não podem vê-lo.
+>
+> Você também pode abrir o **Teste final** sem concluir as aulas. Uma barra
+> âmbar, **Pré-visualização: você não concluiu este curso**, lembra que os alunos
+> só chegam a ele depois de passar em todas as aulas. Passar nele emite mesmo
+> assim um certificado real para a sua conta.
 
 ### Etapa 6 · O certificado
 

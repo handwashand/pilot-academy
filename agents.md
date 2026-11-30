@@ -476,8 +476,9 @@ attempts still issue real certificates (owner's choice not to change that).
 **Verified (run):** `FinalQuizAdminBypassTest` (2 new: banner while
 answering, none once the admin has finished the course; student sees none)
 with the final-quiz, translation, grant, smoke and next-step suites: 85
-passed. Pint clean. **Not run:** a browser check. **Not done:** the five
-translated admin guides.
+passed. Pint clean. **Not run:** a browser check. The five translated
+admin guides got the same note in Step 5 (machine-drafted, bar text quoted
+from each language's file).
 
 ### 2026-11-30 — Designed error pages: 403, 419, 429, 500, 503
 

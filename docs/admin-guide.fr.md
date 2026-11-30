@@ -293,6 +293,11 @@ Ouvrez le site public (votre adresse *sans* `/admin`), allez au cours et termine
 > En tant qu’administrateur, vous pouvez aussi ouvrir un cours en **brouillon** sur le
 > site pour le prévisualiser — une barre jaune vous rappelle que les apprenants ne
 > peuvent pas encore le voir.
+>
+> Vous pouvez aussi ouvrir le **Quiz final** sans terminer les leçons. Une barre
+> ambre, **Aperçu : vous n’avez pas terminé ce cours**, vous rappelle que les
+> apprenants n’y accèdent qu’après avoir réussi toutes les leçons. Le réussir
+> délivre quand même un vrai certificat à votre compte.
 
 ### Étape 6 · Le certificat
 
