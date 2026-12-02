@@ -406,6 +406,7 @@ Hay tres roles:
 
 | Rol | Qué puede hacer |
 |---|---|
+| **Superadministrador** | Todo lo que puede un administrador, más todos los permisos adicionales sin marcarlos (Descript incluido), y el único rol que puede nombrar o quitar a un superadministrador. Los administradores normales no ven las cuentas de los superadministradores. |
 | **Administrador** | Todo: todos los cursos, usuarios, socios, certificados y ajustes. |
 | **Creador** | Cursos y lecciones **solo de sus productos asignados**. Nada más. |
 | **Estudiante** | Hace cursos en el sitio. Sin ningún acceso al panel. |
@@ -711,16 +712,25 @@ En una lección con un vídeo subido, el editor autorizado puede hacer clic en
 **Traducir vídeo** (el icono del altavoz, junto a **Traducir**), elegir el vídeo y los idiomas y marcar la confirmación de que
 el vídeo se enviará a Descript y puede consumir minutos multimedia y créditos de
 IA. No se envía nada hasta hacer clic en **Iniciar traducción**. Los enlaces de
-YouTube no se pueden enviar. Usa **Comprobar progreso** hasta que se guarde el
-resultado; un idioma terminado no se puede cobrar dos veces.
+YouTube no se pueden enviar. **No hace falta esperar en la página:** la ventana se
+cierra enseguida y el trabajo sigue en segundo plano mientras se usa el panel, así
+que un doblaje de unos minutos termina solo. **Comprobar progreso** muestra por
+dónde va. Un idioma terminado no se puede cobrar dos veces. Si un idioma falló, la
+ventana muestra el motivo a su lado, por ejemplo un archivo de vídeo que falta;
+corrígelo y vuelve a marcarlo.
 
-En un **curso**, **Traducir los vídeos de las lecciones** hace lo mismo con todos
-los vídeos subidos de sus lecciones a la vez: marca los idiomas y la confirmación,
-y las traducciones quedan en cola; no empieza nada hasta que **Comprobar progreso**
-(o la comprobación programada del servidor) las hace avanzar de pocas en pocas.
-Los vídeos o idiomas ya traducidos o en curso se omiten y no cuestan nada. Una
-traducción terminada también da al reproductor de la lección subtítulos en ese
-idioma (el botón **CC**).
+**Lo normal es un vídeo cada vez**, para gastar créditos solo en los vídeos que
+alguien eligió. En un **curso**, **Traducir los vídeos de las lecciones** envía a la
+vez todos los vídeos subidos de sus lecciones, a los idiomas que marques. Necesita
+un segundo permiso, **Traducir todos los vídeos de un curso a la vez con
+Descript**, en **Permisos adicionales** (los superadministradores lo tienen
+automáticamente). Los vídeos o idiomas ya traducidos o en curso se omiten y no
+cuestan nada. Una traducción terminada también da al reproductor de la lección
+subtítulos en ese idioma (el botón **CC**).
+
+El portugués se pide siempre como portugués de **Brasil** y el español como
+español **latinoamericano**, en Descript y en los motores de texto (DeepL usa
+español latinoamericano cuando tu plan de DeepL lo ofrece).
 
 **¿Cambiaste de idea?** Mientras algo siga en curso, **Cancelar traducciones**
 (el círculo tachado, en la lección o en el curso) detiene los idiomas que marques.
@@ -742,6 +752,30 @@ automáticamente, con **Reproducir el audio original** junto al reproductor y lo
 subtítulos **CC** disponibles. Un idioma ya hecho nunca se vuelve a cobrar. Cada
 idioma doblado es un archivo de vídeo adicional completo, así que vigila el disco
 del servidor en las lecciones largas.
+
+## Seguridad: quién intenta entrar
+
+**Ajustes → General → Seguridad** muestra los inicios de sesión fallidos y las
+solicitudes que la academia rechazó: **Inicio de sesión fallido** (correo o
+contraseña incorrectos, en el panel o en el sitio), **Bloqueado** (detenido tras
+demasiados intentos), **Solicitud manipulada** (una solicitud alterada que el panel
+rechazó), **Página caducada** y **Demasiadas solicitudes**. Elige **Hoy**, **7
+días**, **30 días** o **90 días** arriba.
+
+**Direcciones más activas** muestra las direcciones de internet detrás de la
+mayoría de los eventos, qué intentaron y cuándo. Muchos eventos desde una misma
+dirección en poco tiempo suelen indicar que alguien está tanteando. **Ver
+eventos** muestra solo esa dirección. Para bloquear una dirección, pásala al
+administrador del sistema: el bloqueo se hace en el servidor, no en la academia.
+
+Cuando una dirección hace 20 solicitudes sospechosas en una hora, todos los que
+pueden abrir Seguridad reciben un aviso en la campana. Los eventos se guardan 90
+días y luego se borran. La academia nunca guarda contraseñas, solo el correo que
+se usó.
+
+Los superadministradores ven esta pestaña. Un administrador solo la ve si se le
+concede **Ver el registro de seguridad** en **Personas → Usuarios → Permisos
+adicionales**.
 
 ## Permitir descargar los vídeos de las lecciones
 

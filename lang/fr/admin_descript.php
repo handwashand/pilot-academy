@@ -21,7 +21,7 @@ return [
         'confirmation_required' => 'Confirmez que vous souhaitez envoyer cette vidéo à Descript et utiliser des crédits.',
         'submit' => 'Démarrer la traduction',
         'requested' => 'Traduction lancée',
-        'requested_body' => 'Descript travaille sur : :languages. La traduction prend quelques minutes — utilisez Vérifier l’avancement.',
+        'requested_body' => 'Descript travaille sur : :languages. Le travail continue en arrière-plan tant que le panneau est utilisé, vous pouvez donc quitter cette page. Un doublage prend quelques minutes.',
         'nothing_new' => 'Rien de nouveau à traduire',
         'nothing_new_body' => 'Toutes les langues choisies sont déjà traduites ou en cours.',
         'check' => 'Vérifier l’avancement',

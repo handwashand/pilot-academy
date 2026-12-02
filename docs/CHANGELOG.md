@@ -26,6 +26,11 @@ Add a new entry here whenever something visible to admins or students changes.
 
 ### Added
 
+- **Superadmin role** (2 December 2026). A superadmin can do everything an admin can, has every extra permission without ticking it, and is the only one who can make or remove another superadmin. Ordinary admins do not see superadmins in **Users**.
+- **Settings → Security** (2 December 2026). See failed sign-ins, lockouts, tampered requests, expired pages and rate-limited requests, with the busiest internet addresses and when they were active. A bell alert arrives when one address makes 20 suspicious requests within an hour. Events are kept 90 days; passwords are never stored. Superadmins see it, and admins given **View the security log**.
+- **Leave the page while a video is dubbed** (2 December 2026). After **Start translation** the window closes at once and the dub carries on in the background while the panel is in use; you no longer need to keep pressing **Check progress**.
+- **See why a video translation failed** (2 December 2026). The **Translate video** window shows the reason next to a failed language.
+
 - **Friendly error pages** (30 November 2026). When something goes wrong, students now see a page in the academy's style and in their own language, with a way back, instead of a bare technical page: no access (403), a page that timed out (419), too many tries (429), an error on our side (500) and updating (503), next to the existing page-not-found (404). On production the server's web configuration must also be changed before these show.
 
 - **Make a finished video translation again.** On a lesson, **Make again** redoes a finished Descript dub, for example after a wording fix. Students see the original video until the new one is done, and that language is paid for again.
@@ -292,6 +297,9 @@ Add a new entry here whenever something visible to admins or students changes.
 
 ### Changed
 
+- **Video dubs one video at a time** (2 December 2026). **Translate lesson videos**, which sends every video of a course to Descript at once, now needs its own permission, **Translate a whole course's videos at once with Descript**, so credits are not spent on a whole course by accident. Each lesson keeps its own **Translate video**. Superadmins have the permission automatically.
+- **Latin American Spanish** (2 December 2026). Spanish is now asked for as Latin American Spanish by Descript, ChatGPT, DeepSeek and Claude, and by DeepL when your plan offers it, the same way Portuguese is Brazilian. Spanish dubs made before this may be in Spain's Spanish; use **Make again** on a lesson to redo one.
+- **The student sign-in page now limits how many tries an address gets** (10 a minute), as the admin sign-in already did.
 - **A clear warning when staff open a final quiz early.** Admins and creators can open a course's final quiz without finishing its lessons, so they can check it. The quiz page now says so in an amber bar, **Preview: you haven't finished this course**, on the start screen and while answering. Passing still issues a real certificate to your account. Students are unchanged: their final quiz unlocks only after they pass every lesson's knowledge check.
 - **A shorter, clearer home page.** Visitors see one course to start with, the next six as cards and **See all courses** for the rest, with quick links to the courses for each audience. Signed-in students see **Your courses** (the ones they started, each with its next three lessons, which swipe sideways on a phone), **Explore courses** for the rest as compact cards, and **Completed**. Case Studies, Tutorials and Webinars sit together at the end under **More ways to learn**. On a phone the signed-in page is now a fraction of its old length, because only the courses you have started show their lessons.
 - **New course and lesson covers.** Each cover pattern is now one drawn picture (a route, radar rings, a metro line, fuel drops, fields and more) instead of a small tile repeated across the card, and the lesson number sits on the left as **Lesson 01**. Every course on the academy now has its own colour and picture.

@@ -65,6 +65,13 @@ class User extends Authenticatable implements FilamentUser, HasAvatar, HasLocale
     /** Start and monitor credit-using Descript video translations. */
     public const PERMISSION_DESCRIPT_TRANSLATE = 'descript.translate';
 
+    /**
+     * Send every video of a course to Descript in one go (Translate lesson
+     * videos). On top of descript.translate: one video at a time is the normal
+     * way, so nobody burns credits on a whole course by accident (2026-12-02).
+     */
+    public const PERMISSION_DESCRIPT_COURSE = 'descript.translate_course';
+
     /** Draft course and lesson translations with DeepL, which bills by character. */
     public const PERMISSION_DEEPL_TRANSLATE = 'deepl.translate';
 

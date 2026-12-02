@@ -440,6 +440,7 @@ Newest first.
 | Date | Decision |
 | --- | --- |
 | 2026-12-02 | **Superadmin is a role** (reopens 2026-11-22's "no super-admin role"). A superadmin is an admin with **every extra right without ticking, Descript included** (reverses 2026-10-02's "Descript is never automatic" for superadmins only). Only a superadmin can make or unmake one or touch a superadmin's account. Mathias (`mathias@pilot-telematics.com`) is made one by migration. |
+| 2026-12-02 | **Descript dubs one video at a time by default.** The course-wide button stays but needs its own right (`descript.translate_course`). **Spanish is Latin American (es-419)**, as Portuguese is Brazilian. |
 | 2026-12-02 | **Security log** (Settings → Security): failed sign-ins and refused requests kept 90 days, bell alert at 20 from one address in an hour. **Blocking stays on the server** (nginx/fail2ban), never in the app. |
 | 2026-11-25 | **Home page groups courses.** Only courses a student has started show 3 lesson cards (replaces "3 per course" of 2026-11-21); not started → compact tiles, finished → a short **Completed** list. Visitors see one course to start with, 6 more and **See all courses**. Each course has its own cover colour and picture. |
 | 2026-11-25 | **No AI course creator, no certificate signatory.** Both were built and then removed by the owner as not needed. Do not rebuild either without the owner reopening it. |
@@ -462,6 +463,37 @@ Newest first.
 ## Work log
 
 Newest first. Add to this every time.
+
+### 2026-12-02 — Descript: in the background, one video at a time, Latin American Spanish
+
+Owner's requests, same day, after Spanish dubs for course 1 on production
+(lessons 2–8 done in minutes, finishing work begun before last week's
+cancel; **lesson 1 failed twice at once, reason unknown** because the panel
+did not show it; the deploy below makes it visible).
+
+- **Leaving the page:** the server has **no scheduler**, so `descript:sync`
+  never ran and a dub moved only while someone pressed Check progress.
+  `TranslateLessonVideo::advanceInBackground()` runs the steps in a `defer()`
+  after the response, 60s budget, `set_time_limit(300)`: from the
+  `AdvanceDescriptTranslations` panel auth middleware (all in-flight rows, at
+  most once a minute via `Cache::add`) and right after **Translate video** /
+  **Make again** for that lesson (which now record with `advance: false`).
+  In tests, run deferred work with `defer()->invoke()`.
+- **One video at a time:** the course-wide **Translate lesson videos** now
+  also needs `User::PERMISSION_DESCRIPT_COURSE` (`descript.translate_course`).
+  Superadmins have it, as every right. The lesson button is unchanged.
+- **Why it failed:** `languageOptions()` (now public, tested directly) adds
+  the stored `error` to a failed language's label.
+- **Latin American Spanish:** `services.translation.language_names.es`
+  (Descript prompts and the LLM engines, like Brazilian Portuguese); DeepL
+  targets `es-419` only when its `v3/languages` lists it as a target (it is
+  next-gen-model only), else plain `es`. Spanish dubs made before this may
+  be Castilian: **Make again** per lesson if so.
+
+**Verified (run):** Descript, course-translation, DeepL client, superadmin,
+security and translation-parity suites: all passing (see the final report).
+Guides: changelog, English admin guide and the five translations (roles row,
+Descript paragraphs, Security section; machine-drafted).
 
 ### 2026-12-02 — Superadmin role and Settings → Security (**schema change**)
 

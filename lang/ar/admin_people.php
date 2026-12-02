@@ -30,6 +30,7 @@ return [
         'manage_translations' => 'إدارة الترجمات',
         'check_mail' => 'فحص تسليم البريد',
         'use_descript_translation' => 'استخدام ترجمة فيديو Descript',
+        'use_descript_course' => 'ترجمة كل فيديوهات الدورة دفعة واحدة عبر Descript (يتطلب أيضًا الصلاحية أعلاه)',
         'use_deepl_translation' => 'توليد مسودات الترجمة عبر DeepL',
         'use_ai_translation' => 'توليد مسودات الترجمة بالذكاء الاصطناعي (ChatGPT أو DeepSeek أو Claude)',
         'download_videos' => 'تنزيل فيديوهات الدروس',

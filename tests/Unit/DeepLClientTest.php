@@ -73,6 +73,20 @@ class DeepLClientTest extends TestCase
         $this->assertSame('en-GB', $client->targetCode('en'));
     }
 
+    public function test_spanish_is_latin_american_when_deepl_offers_it(): void
+    {
+        Http::fake(['*/v3/languages*' => Http::response([...$this->languages(), ['lang' => 'es-419', 'usable_as_source' => false, 'usable_as_target' => true, 'features' => []]])]);
+
+        $this->assertSame('es-419', $this->client()->targetCode('es'));
+    }
+
+    public function test_spanish_falls_back_to_plain_spanish_when_es_419_is_not_offered(): void
+    {
+        Http::fake(['*/v3/languages*' => Http::response($this->languages())]);
+
+        $this->assertSame('es', $this->client()->targetCode('es'));
+    }
+
     public function test_named_plain_texts_are_translated_in_one_request(): void
     {
         $this->fakeSuccessfulDeepL();

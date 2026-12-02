@@ -26,6 +26,7 @@ return [
         'manage_translations' => 'Управление переводами',
         'check_mail' => 'Проверка отправки почты',
         'use_descript_translation' => 'Использовать перевод видео Descript',
+        'use_descript_course' => 'Переводить все видео курса сразу через Descript (нужно и право выше)',
         'use_deepl_translation' => 'Создавать черновики переводов через DeepL',
         'use_ai_translation' => 'Создавать черновики переводов через ИИ (ChatGPT, DeepSeek или Claude)',
         'download_videos' => 'Скачивать видео уроков',

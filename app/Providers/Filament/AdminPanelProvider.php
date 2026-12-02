@@ -6,6 +6,7 @@ use App\Filament\Auth\Login;
 use App\Filament\Pages\AccountProfile;
 use App\Filament\Pages\AdminGuide;
 use App\Filament\Pages\Dashboard;
+use App\Http\Middleware\AdvanceDescriptTranslations;
 use App\Http\Middleware\SetLocale;
 use Filament\Actions\Action;
 use Filament\Http\Middleware\Authenticate;
@@ -171,6 +172,7 @@ class AdminPanelProvider extends PanelProvider
             ])
             ->authMiddleware([
                 Authenticate::class,
+                AdvanceDescriptTranslations::class,
             ]);
     }
 

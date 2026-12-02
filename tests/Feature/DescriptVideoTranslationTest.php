@@ -3,6 +3,7 @@
 namespace Tests\Feature;
 
 use App\Actions\TranslateLessonVideo;
+use App\Filament\Actions\TranslateVideoWithDescriptAction;
 use App\Filament\Resources\Lessons\Pages\EditLesson;
 use App\Models\DescriptImport;
 use App\Models\Lesson;
@@ -12,6 +13,7 @@ use Database\Seeders\LanguageSeeder;
 use Database\Seeders\PilotQuickStartSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\Client\Request;
+use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Sleep;
@@ -388,7 +390,39 @@ class DescriptVideoTranslationTest extends TestCase
             ->assertNotified(__t('admin_descript.action.requested'));
 
         $this->assertSame(['es', 'fr'], VideoTranslation::orderBy('language')->pluck('language')->all());
+        $this->assertSame(0, $this->callsTo('POST', 'jobs/import/project_media'), 'Nothing is sent while the editor waits.');
+
+        // After the page has answered, the work starts on its own.
+        defer()->invoke();
+
         $this->assertSame(1, $this->callsTo('POST', 'jobs/import/project_media'));
+    }
+
+    public function test_panel_pages_keep_translations_moving_once_a_minute(): void
+    {
+        $lesson = $this->lesson();
+        $this->translator()->request($lesson, self::VIDEO, ['fr'], advance: false, kind: VideoTranslation::KIND_DUB);
+        Cache::forget('descript:advancing');
+
+        $this->actingAs($this->admin())->get('/admin')->assertOk();
+        defer()->invoke();
+        $this->assertSame(1, $this->callsTo('POST', 'jobs/import/project_media'), 'The first panel page started it.');
+
+        $this->get('/admin')->assertOk();
+        defer()->invoke();
+        $this->assertSame(1, $this->callsTo('POST', 'jobs/import/project_media'), 'Not again within the minute.');
+    }
+
+    public function test_a_failed_language_says_why_in_the_window(): void
+    {
+        $lesson = $this->lesson();
+        $this->translator()->request($lesson, self::VIDEO, ['fr'], advance: false, kind: VideoTranslation::KIND_DUB);
+        VideoTranslation::query()->update(['status' => VideoTranslation::STATUS_FAILED, 'error' => 'The video file is missing.']);
+
+        $options = TranslateVideoWithDescriptAction::languageOptions($lesson, self::VIDEO);
+
+        $this->assertStringContainsString('The video file is missing.', $options['fr']);
+        $this->assertStringNotContainsString('(', $options['es'] ?? '', 'A language never asked for has no note.');
     }
 
     public function test_check_progress_finishes_the_work(): void
@@ -425,6 +459,22 @@ class DescriptVideoTranslationTest extends TestCase
         $this->assertCount(2, $prompts, 'Translate, then dub.');
         $prompts->each(fn (string $prompt) => $this->assertStringContainsString('Brazilian Portuguese (pt-BR)', $prompt));
         $prompts->each(fn (string $prompt) => $this->assertStringContainsString('not European Portuguese', $prompt));
+    }
+
+    public function test_spanish_is_asked_for_as_latin_american_in_both_instructions(): void
+    {
+        $lesson = $this->lesson();
+
+        $this->translator()->request($lesson, self::VIDEO, ['es'], kind: VideoTranslation::KIND_DUB);
+        $this->settle($lesson);
+
+        $prompts = collect(Http::recorded())
+            ->map(fn (array $pair): Request => $pair[0])
+            ->filter(fn (Request $request): bool => Str::endsWith($request->url(), 'jobs/agent'))
+            ->map(fn (Request $request): string => (string) $request->data()['prompt']);
+
+        $this->assertCount(2, $prompts, 'Translate, then dub.');
+        $prompts->each(fn (string $prompt) => $this->assertStringContainsString('Latin American Spanish (es-419)', $prompt));
     }
 
     public function test_make_again_replaces_a_finished_dub_with_a_new_one(): void

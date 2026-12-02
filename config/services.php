@@ -76,6 +76,7 @@ return [
     'translation' => [
         'language_names' => [
             'pt' => 'Brazilian Portuguese (pt-BR), with Brazilian vocabulary, spelling and accent, not European Portuguese',
+            'es' => 'Latin American Spanish (es-419), neutral Latin American vocabulary and accent, using "ustedes", not Spanish from Spain (no "vosotros")',
         ],
     ],
 

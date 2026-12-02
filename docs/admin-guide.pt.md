@@ -401,6 +401,7 @@ Há três funções:
 
 | Função | O que podem fazer |
 |---|---|
+| **Superadministrador** | Tudo o que um administrador pode, mais todas as permissões extras sem marcá-las (Descript incluído), e a única função que pode nomear ou remover um superadministrador. Administradores comuns não veem as contas de superadministradores. |
 | **Administrador** | Tudo: todos os cursos, usuários, parceiros, certificados e configurações. |
 | **Criador** | Cursos e aulas **somente dos seus produtos atribuídos**. Nada mais. |
 | **Aluno** | Faz cursos no site. Nenhum acesso ao painel. |
@@ -700,16 +701,25 @@ Esse direito não vem automaticamente com a função Administrador nem com a de 
 Em uma aula com vídeo enviado, o editor autorizado pode clicar em **Traduzir vídeo**
 (o ícone do alto-falante, ao lado de **Traduzir**), escolher o vídeo e os idiomas e marcar a confirmação de que o vídeo será enviado ao
 Descript e pode consumir minutos de mídia e créditos de IA. Nada é enviado antes de
-clicar em **Iniciar tradução**. Links do YouTube não podem ser enviados. Use
-**Verificar andamento** até o resultado ser salvo; um idioma concluído não pode ser
-cobrado duas vezes.
+clicar em **Iniciar tradução**. Links do YouTube não podem ser enviados. **Não é
+preciso esperar na página:** a janela fecha na hora e o trabalho continua em
+segundo plano enquanto o painel estiver em uso, então uma dublagem de alguns
+minutos termina sozinha. **Verificar andamento** mostra onde ela está. Um idioma
+concluído não pode ser cobrado duas vezes. Se um idioma falhou, a janela mostra o
+motivo ao lado dele, por exemplo um arquivo de vídeo ausente; corrija e marque de
+novo.
 
-Em um **curso**, **Traduzir os vídeos das aulas** faz o mesmo com todos os vídeos
-enviados das aulas de uma vez: marque os idiomas e a confirmação, e as traduções
-entram na fila — nada começa até que **Verificar andamento** (ou a verificação
-agendada do servidor) as faça avançar algumas por vez. Vídeos ou idiomas já
-traduzidos ou em andamento são pulados e não custam nada. Uma tradução concluída
-também dá ao player da aula legendas nesse idioma (o botão **CC**).
+**O normal é um vídeo por vez**, para gastar créditos só com os vídeos que alguém
+escolheu. Em um **curso**, **Traduzir os vídeos das aulas** envia de uma vez todos
+os vídeos enviados das aulas, para os idiomas marcados. É preciso uma segunda
+permissão, **Traduzir todos os vídeos de um curso de uma vez com o Descript**, em
+**Permissões extras** (superadministradores a têm automaticamente). Vídeos ou
+idiomas já traduzidos ou em andamento são pulados e não custam nada. Uma tradução
+concluída também dá ao player da aula legendas nesse idioma (o botão **CC**).
+
+O português é sempre pedido como português do **Brasil** e o espanhol como
+espanhol da **América Latina**, no Descript e nos mecanismos de texto (o DeepL usa
+espanhol latino-americano quando o seu plano do DeepL oferece).
 
 **Mudou de ideia?** Enquanto algo estiver em andamento, **Cancelar traduções** (o
 círculo riscado, na aula ou no curso) para os idiomas que você marcar. Uma etapa
@@ -729,6 +739,28 @@ ouvi-lo automaticamente, com **Ouvir o áudio original** ao lado do player e as
 legendas **CC** disponíveis. Um idioma já feito nunca é cobrado de novo. Cada idioma
 dublado é um arquivo de vídeo extra completo, então fique de olho no disco do
 servidor em aulas longas.
+
+## Segurança: quem está tentando entrar
+
+**Configurações → Geral → Segurança** lista os logins com falha e as solicitações
+que a academia recusou: **Falha de login** (e-mail ou senha errados, no painel ou no
+site), **Bloqueado** (parado após tentativas demais), **Solicitação adulterada**
+(uma solicitação alterada que o painel recusou), **Página expirada** e
+**Solicitações demais**. Escolha **Hoje**, **7 dias**, **30 dias** ou **90 dias**
+no topo.
+
+**Endereços mais ativos** mostra os endereços de internet por trás da maioria dos
+eventos, o que tentaram e quando. Muitos eventos de um mesmo endereço em pouco
+tempo costumam indicar que alguém está sondando. **Ver eventos** mostra só esse
+endereço. Para bloquear um endereço, passe-o ao administrador do sistema: o
+bloqueio é feito no servidor, não na academia.
+
+Quando um endereço faz 20 solicitações suspeitas em uma hora, todos que podem abrir
+Segurança recebem um alerta no sino. Os eventos ficam guardados por 90 dias e
+depois são apagados. A academia nunca guarda senhas, só o e-mail tentado.
+
+Superadministradores veem esta aba. Um administrador só a vê se receber **Ver o
+registro de segurança** em **Pessoas → Usuários → Permissões extras**.
 
 ## Permitir baixar os vídeos das aulas
 

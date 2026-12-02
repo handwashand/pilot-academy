@@ -19,6 +19,7 @@ use Filament\Schemas\Components\Utilities\Get;
 use Filament\Support\Icons\Heroicon;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Support\Collection;
+use Illuminate\Support\Str;
 
 /**
  * "Translate video" and "Check progress" on a lesson's edit page.
@@ -77,13 +78,21 @@ class TranslateVideoWithDescriptAction
                     ->columnSpanFull(),
             ])
             ->action(function (Lesson $record, array $data): void {
-                $outcome = app(TranslateLessonVideo::class)->request(
+                // Recorded now, sent to Descript after the page answers, so the
+                // editor can move on at once (advanceInBackground).
+                $translator = app(TranslateLessonVideo::class);
+                $outcome = $translator->request(
                     $record,
                     (string) $data['video'],
                     (array) ($data['languages'] ?? []),
                     auth()->user(),
+                    advance: false,
                     kind: VideoTranslation::KIND_DUB,
                 );
+
+                if ($outcome['requested'] !== []) {
+                    $translator->advanceInBackground($record);
+                }
 
                 if ($outcome['requested'] === []) {
                     Notification::make()
@@ -126,7 +135,10 @@ class TranslateVideoWithDescriptAction
             ->modalHeading(fn (): string => __t('admin_descript.course.heading'))
             ->modalDescription(fn (Course $record): string => static::courseDescription($record))
             ->modalSubmitActionLabel(fn (): string => __t('admin_descript.course.submit'))
-            ->authorize(fn (): bool => (bool) auth()->user()?->hasPermission(User::PERMISSION_DESCRIPT_TRANSLATE))
+            // A whole course at once is its own right on top of Descript's:
+            // one video at a time is the normal way (2026-12-02).
+            ->authorize(fn (): bool => (bool) auth()->user()?->hasPermission(User::PERMISSION_DESCRIPT_TRANSLATE)
+                && (bool) auth()->user()?->hasPermission(User::PERMISSION_DESCRIPT_COURSE))
             ->visible(fn (Course $record): bool => app(TranslateLessonVideo::class)->enabled()
                 && TranslateLessonVideo::courseVideos($record, auth()->user()) !== []
                 && static::courseLanguages($record) !== [])
@@ -267,7 +279,12 @@ class TranslateVideoWithDescriptAction
             ->action(function (Lesson $record, array $data): void {
                 $video = (string) $data['video'];
                 $languages = array_values(array_intersect((array) ($data['languages'] ?? []), array_keys(static::finishedLanguages($record, $video))));
-                $outcome = app(TranslateLessonVideo::class)->remake($record, $video, $languages, auth()->user());
+                $translator = app(TranslateLessonVideo::class);
+                $outcome = $translator->remake($record, $video, $languages, auth()->user(), advance: false);
+
+                if ($outcome['requested'] !== []) {
+                    $translator->advanceInBackground($record);
+                }
                 $names = TranslateLessonVideo::targetLanguages($record);
 
                 Notification::make()
@@ -415,7 +432,7 @@ class TranslateVideoWithDescriptAction
     }
 
     /** @return array<string, string> code => "Français — done" */
-    private static function languageOptions(Lesson $record, string $videoPath): array
+    public static function languageOptions(Lesson $record, string $videoPath): array
     {
         $rows = static::rowsFor($record, $videoPath);
 
@@ -423,9 +440,18 @@ class TranslateVideoWithDescriptAction
             ->mapWithKeys(function (string $name, string $code) use ($rows): array {
                 $row = $rows->get($code);
 
-                return [$code => $row
-                    ? __t('admin_descript.action.option', ['language' => $name, 'status' => __t('admin_descript.status.'.$row->status)])
-                    : $name];
+                if ($row === null) {
+                    return [$code => $name];
+                }
+
+                $label = __t('admin_descript.action.option', ['language' => $name, 'status' => __t('admin_descript.status.'.$row->status)]);
+
+                // Say why a failed one failed, so it can be put right before trying again.
+                if ($row->status === VideoTranslation::STATUS_FAILED && filled($row->error)) {
+                    $label .= ' ('.Str::limit((string) $row->error, 140).')';
+                }
+
+                return [$code => $label];
             })
             ->all();
     }

@@ -21,7 +21,7 @@ return [
         'confirmation_required' => 'Confirme que pretende enviar este vídeo para o Descript e utilizar créditos.',
         'submit' => 'Iniciar tradução',
         'requested' => 'Tradução iniciada',
-        'requested_body' => 'O Descript está trabalhando em: :languages. A tradução leva alguns minutos — use Verificar andamento.',
+        'requested_body' => 'O Descript está trabalhando em: :languages. Continua em segundo plano enquanto o painel estiver em uso, então você pode sair desta página. Uma dublagem leva alguns minutos.',
         'nothing_new' => 'Nada novo para traduzir',
         'nothing_new_body' => 'Todos os idiomas escolhidos já estão traduzidos ou em andamento.',
         'check' => 'Verificar andamento',

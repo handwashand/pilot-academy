@@ -164,9 +164,22 @@ class DeepLClient
         return match ($code) {
             'en' => $this->englishTarget(),
             'pt' => 'pt-BR',
-            'ru', 'es', 'fr', 'ar' => $code,
+            // Latin American Spanish for our partners. DeepL offers it only on
+            // its newer models, so plain Spanish when its list lacks es-419.
+            'es' => $this->offersLatinAmericanSpanish() ? 'es-419' : 'es',
+            'ru', 'fr', 'ar' => $code,
             default => throw new DeepLException('This Academy target language is not mapped to DeepL.', 400, 'unsupported_target'),
         };
+    }
+
+    private function offersLatinAmericanSpanish(): bool
+    {
+        try {
+            return ($this->language('es-419')['usable_as_target'] ?? false) === true;
+        } catch (Throwable) {
+            // Unreachable now: translate() will say so when it checks support.
+            return false;
+        }
     }
 
     /** @return array<string, mixed> */

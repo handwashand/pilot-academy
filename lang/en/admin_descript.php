@@ -21,7 +21,7 @@ return [
         'confirmation_required' => 'Confirm that you intend to send this video to Descript and use credits.',
         'submit' => 'Start translation',
         'requested' => 'Translation started',
-        'requested_body' => 'Descript is working on: :languages. Translating takes a few minutes — use Check progress.',
+        'requested_body' => 'Descript is working on: :languages. It carries on in the background while the panel is in use, so you can leave this page. A dub takes a few minutes.',
         'nothing_new' => 'Nothing new to translate',
         'nothing_new_body' => 'Every language you chose is already translated or under way.',
         'check' => 'Check progress',

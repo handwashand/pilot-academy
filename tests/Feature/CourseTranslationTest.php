@@ -111,7 +111,7 @@ class CourseTranslationTest extends TestCase
         $this->descriptOn();
         $course = $this->courseWithVideos();
 
-        Livewire::actingAs($this->admin(User::PERMISSION_DESCRIPT_TRANSLATE))
+        Livewire::actingAs($this->admin(User::PERMISSION_DESCRIPT_TRANSLATE, User::PERMISSION_DESCRIPT_COURSE))
             ->test(EditCourse::class, ['record' => $course->getRouteKey()])
             ->callAction('translateCourseVideosWithDescript', data: ['languages' => ['fr', 'es'], 'confirmed' => true])
             ->assertHasNoActionErrors();
@@ -126,7 +126,7 @@ class CourseTranslationTest extends TestCase
     {
         $this->descriptOn();
         $course = $this->courseWithVideos();
-        $editor = $this->admin(User::PERMISSION_DESCRIPT_TRANSLATE);
+        $editor = $this->admin(User::PERMISSION_DESCRIPT_TRANSLATE, User::PERMISSION_DESCRIPT_COURSE);
         $data = ['languages' => ['fr'], 'confirmed' => true];
 
         Livewire::actingAs($editor)->test(EditCourse::class, ['record' => $course->getRouteKey()])
@@ -142,7 +142,7 @@ class CourseTranslationTest extends TestCase
         $this->descriptOn();
         $course = $this->courseWithVideos();
 
-        Livewire::actingAs($this->admin(User::PERMISSION_DESCRIPT_TRANSLATE))
+        Livewire::actingAs($this->admin(User::PERMISSION_DESCRIPT_TRANSLATE, User::PERMISSION_DESCRIPT_COURSE))
             ->test(EditCourse::class, ['record' => $course->getRouteKey()])
             ->callAction('translateCourseVideosWithDescript', data: ['languages' => ['fr'], 'confirmed' => false])
             ->assertHasActionErrors(['confirmed']);
@@ -163,7 +163,7 @@ class CourseTranslationTest extends TestCase
     {
         $this->descriptOn();
         $course = $this->courseWithVideos();
-        $editor = $this->admin(User::PERMISSION_DESCRIPT_TRANSLATE);
+        $editor = $this->admin(User::PERMISSION_DESCRIPT_TRANSLATE, User::PERMISSION_DESCRIPT_COURSE);
         $this->queue($course, $editor, ['pt', 'es']);
 
         Livewire::actingAs($editor)->test(EditCourse::class, ['record' => $course->getRouteKey()])
@@ -181,7 +181,7 @@ class CourseTranslationTest extends TestCase
     {
         $this->descriptOn();
         $course = $this->courseWithVideos();
-        $editor = $this->admin(User::PERMISSION_DESCRIPT_TRANSLATE);
+        $editor = $this->admin(User::PERMISSION_DESCRIPT_TRANSLATE, User::PERMISSION_DESCRIPT_COURSE);
         $this->queue($course, $editor, ['es']);
         Livewire::actingAs($editor)->test(EditCourse::class, ['record' => $course->getRouteKey()])
             ->callAction('cancelDescriptCourseTranslations', data: ['languages' => ['es']]);
@@ -196,7 +196,7 @@ class CourseTranslationTest extends TestCase
     {
         $this->descriptOn();
         $course = $this->courseWithVideos();
-        $editor = $this->admin(User::PERMISSION_DESCRIPT_TRANSLATE);
+        $editor = $this->admin(User::PERMISSION_DESCRIPT_TRANSLATE, User::PERMISSION_DESCRIPT_COURSE);
         $this->queue($course, $editor, ['es']);
         $lesson = $course->lessons()->first();
 
@@ -213,11 +213,11 @@ class CourseTranslationTest extends TestCase
         $this->descriptOn();
         $course = $this->courseWithVideos();
 
-        Livewire::actingAs($this->admin(User::PERMISSION_DESCRIPT_TRANSLATE))
+        Livewire::actingAs($this->admin(User::PERMISSION_DESCRIPT_TRANSLATE, User::PERMISSION_DESCRIPT_COURSE))
             ->test(EditCourse::class, ['record' => $course->getRouteKey()])
             ->assertActionHidden('cancelDescriptCourseTranslations');
 
-        $this->queue($course, $this->admin(User::PERMISSION_DESCRIPT_TRANSLATE), ['es']);
+        $this->queue($course, $this->admin(User::PERMISSION_DESCRIPT_TRANSLATE, User::PERMISSION_DESCRIPT_COURSE), ['es']);
         $plain = User::create(['name' => 'Other Admin', 'email' => 'other@pilot.local', 'password' => 'password', 'role' => User::ROLE_ADMIN]);
 
         Livewire::actingAs($plain)
@@ -235,12 +235,23 @@ class CourseTranslationTest extends TestCase
             ->assertActionHidden('translateCourseVideosWithDescript');
     }
 
+    public function test_the_whole_course_button_needs_its_own_right_on_top_of_descripts(): void
+    {
+        $this->descriptOn();
+        $course = $this->courseWithVideos();
+
+        // One video at a time is the normal way (2026-12-02).
+        Livewire::actingAs($this->admin(User::PERMISSION_DESCRIPT_TRANSLATE))
+            ->test(EditCourse::class, ['record' => $course->getRouteKey()])
+            ->assertActionHidden('translateCourseVideosWithDescript');
+    }
+
     public function test_a_course_without_uploaded_videos_has_no_video_button(): void
     {
         $this->descriptOn();
         $course = Course::first();
 
-        Livewire::actingAs($this->admin(User::PERMISSION_DESCRIPT_TRANSLATE))
+        Livewire::actingAs($this->admin(User::PERMISSION_DESCRIPT_TRANSLATE, User::PERMISSION_DESCRIPT_COURSE))
             ->test(EditCourse::class, ['record' => $course->getRouteKey()])
             ->assertActionHidden('translateCourseVideosWithDescript');
     }
@@ -249,7 +260,7 @@ class CourseTranslationTest extends TestCase
     {
         $this->descriptOn();
         $course = $this->courseWithVideos();
-        $editor = $this->admin(User::PERMISSION_DESCRIPT_TRANSLATE);
+        $editor = $this->admin(User::PERMISSION_DESCRIPT_TRANSLATE, User::PERMISSION_DESCRIPT_COURSE);
 
         Livewire::actingAs($editor)->test(EditCourse::class, ['record' => $course->getRouteKey()])
             ->assertActionHidden('checkDescriptCourseProgress')

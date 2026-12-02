@@ -82,6 +82,7 @@ class UserForm
                         User::PERMISSION_TRANSLATIONS_MANAGE => __t('admin_people.users.manage_translations'),
                         User::PERMISSION_MAIL_CHECK => __t('admin_people.users.check_mail'),
                         User::PERMISSION_DESCRIPT_TRANSLATE => __t('admin_people.users.use_descript_translation'),
+                        User::PERMISSION_DESCRIPT_COURSE => __t('admin_people.users.use_descript_course'),
                         User::PERMISSION_DEEPL_TRANSLATE => __t('admin_people.users.use_deepl_translation'),
                         User::PERMISSION_AI_TRANSLATE => __t('admin_people.users.use_ai_translation'),
                         User::PERMISSION_VIDEO_DOWNLOAD => __t('admin_people.users.download_videos'),

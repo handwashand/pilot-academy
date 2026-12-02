@@ -26,6 +26,7 @@ return [
         'manage_translations' => 'Gerenciar traduções',
         'check_mail' => 'Verificar o envio de e-mails',
         'use_descript_translation' => 'Usar a tradução de vídeo do Descript',
+        'use_descript_course' => 'Traduzir todos os vídeos de um curso de uma vez com o Descript (exige também a permissão acima)',
         'use_deepl_translation' => 'Gerar rascunhos de tradução com o DeepL',
         'use_ai_translation' => 'Gerar rascunhos de tradução com IA (ChatGPT, DeepSeek ou Claude)',
         'download_videos' => 'Baixar os vídeos das aulas',

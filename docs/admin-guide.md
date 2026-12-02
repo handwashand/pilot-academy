@@ -445,10 +445,11 @@ quiz settings and question bank. Rename it, edit what differs, publish.
 Product managers can maintain the training for their own product without you
 handing over the whole platform. They get the **Creator** role.
 
-There are three roles:
+There are four roles:
 
 | Role | What they can do |
 |---|---|
+| **Superadmin** | Everything an admin can, plus every extra permission without ticking it (Descript included), and the only role that can make or remove a superadmin. Ordinary admins do not see superadmins' accounts. |
 | **Admin** | Everything: all courses, users, partners, certificates and settings. |
 | **Creator** | Courses and lessons **for their assigned products only**. Nothing else. |
 | **Learner** | Takes courses on the student site. No panel access at all. |
@@ -759,16 +760,25 @@ On a lesson with an uploaded video, the permitted editor can click **Translate
 video** (the speaker icon, beside **Translate**), choose the upload and languages, then tick the acknowledgement that
 the video will be sent to Descript and may use media minutes and AI credits.
 Nothing is sent until **Start translation** is clicked. YouTube links cannot be
-sent. Use **Check progress** until the result is saved; a completed language
-cannot be charged twice.
+sent. **You do not have to wait on the page:** the window closes at once and the
+work carries on in the background while anyone uses the panel, so a dub of a
+few minutes finishes on its own. **Check progress** shows where it has got to.
+A completed language cannot be charged twice. If a language failed, the window
+says why next to it, for example a missing video file; fix that and tick it
+again.
 
-On a **course**, **Translate lesson videos** does the same for every uploaded
-video in its lessons at once: tick the languages and the acknowledgement, and
-the translations are queued — nothing starts until **Check progress** (or the
-server's scheduled check) moves them along a few at a time. Videos or languages
+**One video at a time is the normal way**, so credits are spent only on videos
+someone chose. On a **course**, **Translate lesson videos** sends every uploaded
+video in its lessons at once, for the languages you tick. It needs a second
+right, **Translate a whole course's videos at once with Descript**, under
+**Extra permissions** (superadmins have it automatically). Videos or languages
 already translated or under way are skipped and cost nothing. A finished
 translation also gives the lesson's player subtitles in that language (the
 **CC** button).
+
+Portuguese is always asked for as **Brazilian** Portuguese and Spanish as
+**Latin American** Spanish, by Descript and by the text engines (DeepL uses
+Latin American Spanish when your DeepL plan offers it).
 
 **Changed your mind?** While something is still under way, **Cancel
 translations** (the crossed circle, on the lesson or the course) stops the
@@ -789,6 +799,28 @@ then hears it automatically, with **Play original audio** beside the player and
 the **CC** captions available. A language already made is never charged again.
 Each dubbed language is a whole extra video file, so watch the server's disk on
 long lessons.
+
+## Security: who is trying to get in
+
+**Settings → General → Security** lists failed sign-ins and the requests the
+academy turned away: **Failed sign-in** (a wrong email or password, on the
+panel or the student site), **Locked out** (stopped after too many tries),
+**Tampered request** (an altered request the panel refused), **Expired page**
+and **Too many requests**. Pick **Today**, **7 days**, **30 days** or **90
+days** at the top.
+
+**Busiest addresses** shows the internet addresses behind most of the events,
+what they tried and when. Many events from one address in a short time
+usually means someone is probing. **See events** lists that address only.
+To block an address, give it to the system admin: blocking is done on the
+server, not in the academy.
+
+When one address makes 20 suspicious requests within an hour, everyone who can
+open Security gets a bell alert. Events are kept 90 days, then cleared. The
+academy never stores passwords, only the email that was tried.
+
+Superadmins see this tab. An admin sees it only when given **View the security
+log** under **People → Users → Extra permissions**.
 
 ## Letting people download lesson videos
 

@@ -13,6 +13,7 @@ use App\Services\Descript\DescriptException;
 use App\Services\Translator;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Support\Collection;
+use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 use InvalidArgumentException;
@@ -194,7 +195,7 @@ class TranslateLessonVideo
      * @param  array<int, string>  $languages
      * @return array{requested: array<int, string>, done: array<int, string>, running: array<int, string>}
      */
-    public function remake(Lesson $lesson, string $videoPath, array $languages, ?User $by = null): array
+    public function remake(Lesson $lesson, string $videoPath, array $languages, ?User $by = null, bool $advance = true): array
     {
         $finished = VideoTranslation::query()
             ->where('lesson_id', $lesson->id)
@@ -211,7 +212,7 @@ class TranslateLessonVideo
             $row->delete();
         }
 
-        return $this->request($lesson, $videoPath, $finished->pluck('language')->unique()->values()->all(), $by, kind: VideoTranslation::KIND_DUB);
+        return $this->request($lesson, $videoPath, $finished->pluck('language')->unique()->values()->all(), $by, $advance, VideoTranslation::KIND_DUB);
     }
 
     /** Move everything still in progress for one lesson along by a step. */
@@ -223,6 +224,46 @@ class TranslateLessonVideo
             ->orderBy('id')
             ->get()
             ->each(fn (VideoTranslation $translation) => $this->advance($translation));
+    }
+
+    /**
+     * Move translations along after the current page has been sent, so nobody
+     * waits on Descript or has to stay to press Check progress. Called from
+     * every admin panel page (AdvanceDescriptTranslations) at most once a
+     * minute, and with $lesson right after someone asks for a translation.
+     * There is no queue worker or scheduler on the server; this is what
+     * keeps a dub going while people use the panel.
+     */
+    public function advanceInBackground(?Lesson $lesson = null): void
+    {
+        if (! $this->enabled()) {
+            return;
+        }
+
+        if ($lesson === null && ! Cache::add('descript:advancing', true, now()->addMinute())) {
+            return;
+        }
+
+        defer(function () use ($lesson): void {
+            // An upload can take a while; the visitor already has their page.
+            @set_time_limit(300);
+
+            $deadline = microtime(true) + 60;
+
+            $rows = VideoTranslation::query()
+                ->inFlight()
+                ->when($lesson, fn (Builder $query) => $query->where('lesson_id', $lesson->id))
+                ->orderBy('id')
+                ->get();
+
+            foreach ($rows as $translation) {
+                if (microtime(true) > $deadline) {
+                    break;
+                }
+
+                $this->advance($translation->fresh());
+            }
+        });
     }
 
     /**

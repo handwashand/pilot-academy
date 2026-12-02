@@ -30,6 +30,7 @@ return [
         'manage_translations' => 'Manage translations',
         'check_mail' => 'Check mail delivery',
         'use_descript_translation' => 'Use Descript video translation',
+        'use_descript_course' => 'Translate a whole course’s videos at once with Descript (also needs the right above)',
         'use_deepl_translation' => 'Draft translations with DeepL',
         'use_ai_translation' => 'Draft translations with AI (ChatGPT, DeepSeek or Claude)',
         'download_videos' => 'Download lesson videos',

@@ -409,6 +409,7 @@ Il existe trois rôles :
 
 | Rôle | Ce qu’il peut faire |
 |---|---|
+| **Superadministrateur** | Tout ce que peut un administrateur, plus toutes les autorisations supplémentaires sans les cocher (Descript compris), et le seul rôle qui peut nommer ou retirer un superadministrateur. Les administrateurs ordinaires ne voient pas les comptes des superadministrateurs. |
 | **Administrateur** | Tout : tous les cours, utilisateurs, partenaires, certificats et paramètres. |
 | **Créateur** | Les cours et leçons **de ses produits uniquement**. Rien d’autre. |
 | **Apprenant** | Suit les cours sur le site. Aucun accès au panneau. |
@@ -724,17 +725,26 @@ Sur une leçon avec une vidéo importée, l’éditeur autorisé peut cliquer su
 **Traduire la vidéo** (l’icône du haut-parleur, à côté de **Traduire**), choisir la vidéo et les langues, puis cocher la confirmation
 que la vidéo sera envoyée à Descript et peut consommer des minutes média et des
 crédits d’IA. Rien n’est envoyé avant le clic sur **Démarrer la traduction**. Les
-liens YouTube ne peuvent pas être envoyés. Utilisez **Vérifier l’avancement**
-jusqu’à ce que le résultat soit enregistré ; une langue terminée ne peut pas être
-facturée deux fois.
+liens YouTube ne peuvent pas être envoyés. **Inutile d’attendre sur la page :** la
+fenêtre se ferme aussitôt et le travail continue en arrière-plan tant que le
+panneau est utilisé, si bien qu’un doublage de quelques minutes se termine tout
+seul. **Vérifier l’avancement** montre où il en est. Une langue terminée ne peut
+pas être facturée deux fois. Si une langue a échoué, la fenêtre en donne la raison
+à côté, par exemple un fichier vidéo manquant ; corrigez-la et cochez-la de
+nouveau.
 
-Sur un **cours**, **Traduire les vidéos des leçons** fait la même chose pour toutes
-les vidéos importées de ses leçons à la fois : cochez les langues et la
-confirmation, et les traductions sont mises en file d’attente — rien ne démarre
-avant que **Vérifier l’avancement** (ou la vérification planifiée du serveur) ne les
-fasse avancer quelques-unes à la fois. Les vidéos ou langues déjà traduites ou en
-cours sont ignorées et ne coûtent rien. Une traduction terminée donne aussi au
-lecteur de la leçon des sous-titres dans cette langue (le bouton **CC**).
+**Une vidéo à la fois est la façon normale**, pour ne dépenser des crédits que pour
+les vidéos que quelqu’un a choisies. Sur un **cours**, **Traduire les vidéos des
+leçons** envoie d’un coup toutes les vidéos importées de ses leçons, dans les langues
+cochées. Il faut un second droit, **Traduire toutes les vidéos d’un cours d’un coup
+avec Descript**, dans **Autorisations supplémentaires** (les superadministrateurs
+l’ont automatiquement). Les vidéos ou langues déjà traduites ou en cours sont
+ignorées et ne coûtent rien. Une traduction terminée donne aussi au lecteur de la
+leçon des sous-titres dans cette langue (le bouton **CC**).
+
+Le portugais est toujours demandé en portugais du **Brésil** et l’espagnol en
+espagnol d’**Amérique latine**, par Descript comme par les moteurs de texte (DeepL
+utilise l’espagnol d’Amérique latine quand votre offre DeepL le propose).
 
 **Vous avez changé d’avis ?** Tant qu’une traduction est en cours, **Annuler les
 traductions** (le cercle barré, sur la leçon ou le cours) arrête les langues que
@@ -757,6 +767,31 @@ l’audio d’origine** à côté du lecteur et les sous-titres **CC** disponibl
 langue déjà produite n’est jamais refacturée. Chaque langue doublée est un fichier
 vidéo supplémentaire complet ; surveillez donc le disque du serveur sur les
 longues leçons.
+
+## Sécurité : qui essaie d’entrer
+
+**Paramètres → Général → Sécurité** liste les connexions échouées et les requêtes
+refusées par l’académie : **Échec de connexion** (e-mail ou mot de passe erroné,
+sur le panneau ou le site), **Bloqué** (arrêté après trop de tentatives), **Requête
+falsifiée** (une requête modifiée que le panneau a refusée), **Page expirée** et
+**Trop de requêtes**. Choisissez **Aujourd’hui**, **7 jours**, **30 jours** ou
+**90 jours** en haut.
+
+**Adresses les plus actives** montre les adresses internet à l’origine de la plupart
+des événements, ce qu’elles ont tenté et quand. Beaucoup d’événements depuis une
+même adresse en peu de temps signifie en général que quelqu’un sonde le site.
+**Voir les événements** n’affiche que cette adresse. Pour bloquer une adresse,
+transmettez-la à l’administrateur système : le blocage se fait sur le serveur, pas
+dans l’académie.
+
+Quand une adresse fait 20 requêtes suspectes en une heure, tous ceux qui peuvent
+ouvrir Sécurité reçoivent une alerte dans la cloche. Les événements sont conservés
+90 jours, puis effacés. L’académie ne conserve jamais les mots de passe, seulement
+l’e-mail essayé.
+
+Les superadministrateurs voient cet onglet. Un administrateur ne le voit que s’il
+a reçu **Consulter le journal de sécurité** dans **Personnes → Utilisateurs →
+Autorisations supplémentaires**.
 
 ## Permettre de télécharger les vidéos des leçons
 
