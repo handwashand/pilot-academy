@@ -246,7 +246,11 @@ class TranslateLessonVideo
 
         defer(function () use ($lesson): void {
             // An upload can take a while; the visitor already has their page.
-            @set_time_limit(300);
+            // Web requests only: in the console (and PHPUnit, one process for
+            // the whole suite) it would cap everything that runs afterwards.
+            if (! app()->runningInConsole()) {
+                @set_time_limit(300);
+            }
 
             $deadline = microtime(true) + 60;
 
