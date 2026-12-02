@@ -2,6 +2,7 @@
 
 namespace App\Providers\Filament;
 
+use App\Filament\Auth\Login;
 use App\Filament\Pages\AccountProfile;
 use App\Filament\Pages\AdminGuide;
 use App\Filament\Pages\Dashboard;
@@ -32,7 +33,7 @@ class AdminPanelProvider extends PanelProvider
             ->default()
             ->id('admin')
             ->path('admin')
-            ->login()
+            ->login(Login::class)
             // Internal links (sidebar, Settings' tab strip, resource tables, …)
             // navigate through Livewire instead of a full browser reload — the
             // sidebar and topbar stay put and only the content area swaps.

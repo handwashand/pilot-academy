@@ -32,7 +32,10 @@ Route::post('/locale', LocaleController::class)->name('locale.switch');
 // Student authentication (public site)
 Route::middleware('guest')->group(function () {
     Route::get('/login', [StudentAuthController::class, 'showLogin'])->name('login');
-    Route::post('/login', [StudentAuthController::class, 'login']);
+    // Ten tries a minute per address, like the panel's own login limit. It
+    // had none, so this form was the way round the panel's limit for every
+    // account, admins included. A stop shows as "Locked out" under Security.
+    Route::post('/login', [StudentAuthController::class, 'login'])->middleware('throttle:10,1');
     Route::get('/register', [StudentAuthController::class, 'showRegister'])->name('register');
     Route::post('/register', [StudentAuthController::class, 'register']);
     Route::get('/join', [StudentAuthController::class, 'showJoin'])->name('join');

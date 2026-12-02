@@ -42,7 +42,7 @@ class UsersTable
                     ->badge()
                     ->formatStateUsing(fn (string $state): string => User::roleLabels()[$state] ?? $state)
                     ->color(fn (string $state): string => match ($state) {
-                        User::ROLE_ADMIN => 'danger',
+                        User::ROLE_SUPERADMIN, User::ROLE_ADMIN => 'danger',
                         User::ROLE_CREATOR => 'warning',
                         default => 'gray',
                     })
@@ -81,7 +81,7 @@ class UsersTable
 
                 SelectFilter::make('role')
                     ->label(__t('admin_people.users.role'))
-                    ->options(User::roleLabels()),
+                    ->options(fn (): array => auth()->user()?->assignableRoleLabels() ?? []),
 
                 SelectFilter::make('products')
                     ->label(__t('admin_people.users.product_filter'))

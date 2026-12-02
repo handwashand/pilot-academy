@@ -29,11 +29,11 @@ class ListUsers extends ListRecords
     {
         return [
             'all' => Tab::make(__t('admin_people.users.all_users'))
-                ->badge(fn (): int => User::count()),
+                ->badge(fn (): int => UserResource::getEloquentQuery()->count()),
 
             'admins' => Tab::make(__t('admin_people.users.admins'))
-                ->badge(fn (): int => User::where('role', User::ROLE_ADMIN)->count())
-                ->modifyQueryUsing(fn (Builder $query) => $query->where('role', User::ROLE_ADMIN)),
+                ->badge(fn (): int => UserResource::getEloquentQuery()->admins()->count())
+                ->modifyQueryUsing(fn (Builder $query) => $query->admins()),
 
             'creators' => Tab::make(__t('admin_people.users.creators'))
                 ->badge(fn (): int => User::where('role', User::ROLE_CREATOR)->count())

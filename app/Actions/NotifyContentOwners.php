@@ -107,7 +107,7 @@ class NotifyContentOwners
 
         return $creators->isNotEmpty()
             ? $creators
-            : User::query()->where('role', User::ROLE_ADMIN)->get();
+            : User::query()->admins()->get();
     }
 
     /** Run $callback with the app in the user's language, then put the request's back. */

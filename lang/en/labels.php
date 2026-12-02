@@ -49,9 +49,18 @@ return [
     ],
 
     'role' => [
+        'superadmin' => 'Superadmin',
         'admin' => 'Admin',
         'creator' => 'Creator',
         'learner' => 'Learner',
+    ],
+
+    'security_event' => [
+        'failed_login' => 'Failed sign-in',
+        'lockout' => 'Locked out',
+        'tampered' => 'Tampered request',
+        'expired' => 'Expired page',
+        'throttled' => 'Too many requests',
     ],
 
     'certificate' => [

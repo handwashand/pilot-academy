@@ -49,7 +49,12 @@ class UserResource extends Resource
 
     public static function getEloquentQuery(): Builder
     {
-        return parent::getEloquentQuery()->withCount('completedLessons');
+        return parent::getEloquentQuery()
+            ->withCount('completedLessons')
+            // Superadmins are out of an ordinary admin's reach: not listed,
+            // not searchable, and their pages answer 404 (UserPolicy agrees).
+            ->when(! auth()->user()?->isSuperadmin(), fn (Builder $query): Builder => $query
+                ->where('role', '!=', User::ROLE_SUPERADMIN));
     }
 
     protected static ?string $recordTitleAttribute = 'name';

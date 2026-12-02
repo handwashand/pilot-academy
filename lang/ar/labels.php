@@ -49,9 +49,18 @@ return [
     ],
 
     'role' => [
+        'superadmin' => 'مسؤول أعلى',
         'admin' => 'مسؤول',
         'creator' => 'منشئ محتوى',
         'learner' => 'متعلّم',
+    ],
+
+    'security_event' => [
+        'failed_login' => 'تسجيل دخول فاشل',
+        'lockout' => 'تم الحظر',
+        'tampered' => 'طلب معدَّل',
+        'expired' => 'صفحة منتهية',
+        'throttled' => 'طلبات كثيرة جدًا',
     ],
 
     'certificate' => [

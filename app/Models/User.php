@@ -29,6 +29,13 @@ class User extends Authenticatable implements FilamentUser, HasAvatar, HasLocale
     /** @use HasFactory<UserFactory> */
     use HasFactory, Notifiable;
 
+    /**
+     * An admin who also holds every extra right without ticking it, and the
+     * only one who may make or unmake another superadmin. Everything that
+     * asks isAdmin() says yes to a superadmin too.
+     */
+    public const ROLE_SUPERADMIN = 'superadmin';
+
     /** Runs the platform: every course, every partner, every setting. */
     public const ROLE_ADMIN = 'admin';
 
@@ -38,7 +45,11 @@ class User extends Authenticatable implements FilamentUser, HasAvatar, HasLocale
     /** A partner who takes courses. The default for a new account. */
     public const ROLE_LEARNER = 'learner';
 
+    /** The roles that run the panel as an admin. Query with these, never ROLE_ADMIN alone. */
+    public const ADMIN_ROLES = [self::ROLE_SUPERADMIN, self::ROLE_ADMIN];
+
     public const ROLE_LABELS = [
+        self::ROLE_SUPERADMIN => 'Superadmin',
         self::ROLE_ADMIN => 'Admin',
         self::ROLE_CREATOR => 'Creator',
         self::ROLE_LEARNER => 'Learner',
@@ -69,6 +80,9 @@ class User extends Authenticatable implements FilamentUser, HasAvatar, HasLocale
     /** Delete a certificate for good (record and PDF). Admins only, and only when given this. */
     public const PERMISSION_CERTIFICATES_DELETE = 'certificates.delete';
 
+    /** Open Settings → Security: failed sign-ins and refused requests. Admins only, and only when given this. */
+    public const PERMISSION_SECURITY_VIEW = 'security.view';
+
     /** New accounts are partners until an admin says otherwise. */
     protected $attributes = [
         'role' => self::ROLE_LEARNER,
@@ -85,7 +99,35 @@ class User extends Authenticatable implements FilamentUser, HasAvatar, HasLocale
 
     public function isAdmin(): bool
     {
-        return $this->role === self::ROLE_ADMIN;
+        return in_array($this->role, self::ADMIN_ROLES, true);
+    }
+
+    public function isSuperadmin(): bool
+    {
+        return $this->role === self::ROLE_SUPERADMIN;
+    }
+
+    /** Admins and superadmins. */
+    public function scopeAdmins(Builder $query): Builder
+    {
+        return $query->whereIn($this->qualifyColumn('role'), self::ADMIN_ROLES);
+    }
+
+    /**
+     * The roles this person may hand out on the user form. Only a superadmin
+     * may make another superadmin.
+     *
+     * @return array<string, string>
+     */
+    public function assignableRoleLabels(): array
+    {
+        $labels = self::roleLabels();
+
+        if (! $this->isSuperadmin()) {
+            unset($labels[self::ROLE_SUPERADMIN]);
+        }
+
+        return $labels;
     }
 
     public function isCreator(): bool
@@ -127,8 +169,13 @@ class User extends Authenticatable implements FilamentUser, HasAvatar, HasLocale
         return $this->avatarUrl();
     }
 
+    /** A superadmin holds every extra right, Descript included (owner's choice, 2026-12-02). */
     public function hasPermission(string $permission): bool
     {
+        if ($this->isSuperadmin()) {
+            return true;
+        }
+
         return $this->permissions()->where('permission', $permission)->exists();
     }
 
@@ -226,6 +273,12 @@ class User extends Authenticatable implements FilamentUser, HasAvatar, HasLocale
     public function canDeleteCertificates(): bool
     {
         return $this->isAdmin() && $this->hasPermission(self::PERMISSION_CERTIFICATES_DELETE);
+    }
+
+    /** Settings → Security. Admins given the right; superadmins always. */
+    public function canViewSecurityLog(): bool
+    {
+        return $this->isAdmin() && $this->hasPermission(self::PERMISSION_SECURITY_VIEW);
     }
 
     public function canManageCaseStudy(?CaseStudy $caseStudy): bool

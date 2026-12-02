@@ -48,13 +48,22 @@ class UserForm
                     ])
                     ->helperText(__t('admin_people.users.company_help')),
 
+                // Only a superadmin is offered Superadmin, and the in() rule
+                // refuses it from anyone else even if the request is forged.
+                // A superadmin may not take the role off themselves, so the
+                // academy is never left without one by a slip.
                 Select::make('role')
                     ->label(__t('admin_people.users.role'))
-                    ->options(User::roleLabels())
+                    ->options(fn (): array => auth()->user()?->assignableRoleLabels() ?? [])
+                    ->in(fn (): array => array_keys(auth()->user()?->assignableRoleLabels() ?? []))
                     ->default(User::ROLE_LEARNER)
                     ->required()
                     ->live()
-                    ->helperText(__t('admin_people.users.role_help')),
+                    ->disabled(fn (?User $record): bool => $record?->isSuperadmin() && $record->is(auth()->user()))
+                    ->dehydrated(fn (?User $record): bool => ! ($record?->isSuperadmin() && $record->is(auth()->user())))
+                    ->helperText(fn (?User $record): string => $record?->isSuperadmin() && $record->is(auth()->user())
+                        ? __t('admin_people.users.role_own_superadmin')
+                        : __t('admin_people.users.role_help')),
 
                 Select::make('products')
                     ->label(__t('admin_people.users.products'))
@@ -78,8 +87,11 @@ class UserForm
                         User::PERMISSION_VIDEO_DOWNLOAD => __t('admin_people.users.download_videos'),
                         User::PERMISSION_RECYCLE_BIN => __t('admin_people.users.use_recycle_bin'),
                         User::PERMISSION_CERTIFICATES_DELETE => __t('admin_people.users.delete_certificates'),
+                        User::PERMISSION_SECURITY_VIEW => __t('admin_people.users.view_security_log'),
                     ])
-                    ->helperText(__t('admin_people.users.permissions_help'))
+                    ->helperText(fn ($get): string => $get('role') === User::ROLE_SUPERADMIN
+                        ? __t('admin_people.users.permissions_superadmin')
+                        : __t('admin_people.users.permissions_help'))
                     ->dehydrated(false)
                     ->afterStateHydrated(function (CheckboxList $component, ?User $record): void {
                         $component->state($record?->permissions()->pluck('permission')->all() ?? []);

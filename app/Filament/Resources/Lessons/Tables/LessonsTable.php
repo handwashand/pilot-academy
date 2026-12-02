@@ -459,7 +459,7 @@ class LessonsTable
                 $user = auth()->user();
 
                 return User::query()
-                    ->whereIn('role', [User::ROLE_ADMIN, User::ROLE_CREATOR])
+                    ->whereIn('role', [...User::ADMIN_ROLES, User::ROLE_CREATOR])
                     ->when($user?->isCreator(), fn (Builder $users): Builder => $users->whereKey($user->id))
                     ->orderBy('name')
                     ->pluck('name', 'id')

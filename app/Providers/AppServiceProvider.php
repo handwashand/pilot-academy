@@ -2,12 +2,15 @@
 
 namespace App\Providers;
 
+use App\Actions\RecordSecurityEvent;
+use App\Models\SecurityEvent;
 use App\Models\User;
 use App\Services\Translator;
 use Filament\Actions\AttachAction;
 use Filament\Actions\CreateAction;
 use Filament\Actions\DeleteBulkAction;
 use Filament\Actions\DetachBulkAction;
+use Illuminate\Auth\Events\Failed;
 use Illuminate\Auth\Events\Login;
 use Illuminate\Support\Facades\Event;
 use Illuminate\Support\Facades\View;
@@ -39,6 +42,16 @@ class AppServiceProvider extends ServiceProvider
             if ($event->user instanceof User) {
                 $event->user->recordLogin();
             }
+        });
+
+        // A wrong email or password, on either login page: both go through
+        // Auth::attempt, which fires Failed. Only the email is kept.
+        Event::listen(Failed::class, function (Failed $event): void {
+            app(RecordSecurityEvent::class)->handle(
+                SecurityEvent::TYPE_FAILED_LOGIN,
+                request(),
+                is_string($event->credentials['email'] ?? null) ? $event->credentials['email'] : null,
+            );
         });
 
         View::composer('*', function ($view): void {

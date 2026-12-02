@@ -331,6 +331,7 @@ is wrong, not the test.
 | **Attempts left are counted only by `Course::finalQuizAttempts…For` and `Lesson::quizAttempts…For`.** | They add admin grants (`attempt_grants`). Counting attempts anywhere else silently ignores a grant and locks the student out again. | `QuizAttemptGrantTest` |
 | **Broken content has one definition: `App\Actions\FindContentProblems`.** | Content health, its badge, the list flags, edit-page banners, publish checks and owner alerts all read it; a second copy would disagree with the rest. | `ContentHealthTest` · `ContentHealthWorkflowTest` |
 | **Student-site words ship in `lang/{code}/academy.php`, with the same keys in every language.** New text goes in all five files. | The deploy never seeds, so text that only exists in `LanguageSeeder` shows as a key name in production. A key missing from one language quietly falls back to English. | `StudentSiteTranslationTest` |
+| **"Admin" means `User::ADMIN_ROLES`** (superadmin and admin): use `isAdmin()`, the `admins()` scope or `whereIn('role', User::ADMIN_ROLES)`, never `where('role', User::ROLE_ADMIN)`. Only a superadmin reaches a superadmin's account or hands out the role. | A query on `ROLE_ADMIN` alone silently leaves superadmins out of alerts, tabs and pickers; an admin able to edit a superadmin could demote them or take their sign-in. | `SuperadminTest` |
 | **Which courses a lesson is in is `course_lesson`. `lessons.course_id` is only its home (who may edit it).** Query a course's lessons through `Course::lessons()` or the pivot, never `where('course_id')`. | A lesson can be shared. Anything reading `lessons.course_id` misses it in every other course: empty course pages, wrong completion, missed problems. | `SharedLessonTest` · `CourseLessonsRelationTest` |
 
 ---
@@ -438,6 +439,8 @@ Newest first.
 
 | Date | Decision |
 | --- | --- |
+| 2026-12-02 | **Superadmin is a role** (reopens 2026-11-22's "no super-admin role"). A superadmin is an admin with **every extra right without ticking, Descript included** (reverses 2026-10-02's "Descript is never automatic" for superadmins only). Only a superadmin can make or unmake one or touch a superadmin's account. Mathias (`mathias@pilot-telematics.com`) is made one by migration. |
+| 2026-12-02 | **Security log** (Settings → Security): failed sign-ins and refused requests kept 90 days, bell alert at 20 from one address in an hour. **Blocking stays on the server** (nginx/fail2ban), never in the app. |
 | 2026-11-25 | **Home page groups courses.** Only courses a student has started show 3 lesson cards (replaces "3 per course" of 2026-11-21); not started → compact tiles, finished → a short **Completed** list. Visitors see one course to start with, 6 more and **See all courses**. Each course has its own cover colour and picture. |
 | 2026-11-25 | **No AI course creator, no certificate signatory.** Both were built and then removed by the owner as not needed. Do not rebuild either without the owner reopening it. |
 | 2026-10-14 | **Deleted content is hidden, not removed** (`deleted_at`): courses, lessons, questions, case studies, tutorials, webinars, products, media items. **Users and partners are still deleted for real**, so a privacy erasure request is honoured. Restoring is the per-account right `recycle_bin.manage`, admins only and not automatic; **there is no permanent delete in the panel**. |
@@ -459,6 +462,52 @@ Newest first.
 ## Work log
 
 Newest first. Add to this every time.
+
+### 2026-12-02 — Superadmin role and Settings → Security (**schema change**)
+
+Mockup approved on a Claude design canvas ("Security log"). Two migrations,
+so **the deploy must run `php8.4 artisan migrate --force`**:
+`2026_12_02_000001` (`security_events`) and `2026_12_02_000002` (makes
+`mathias@pilot-telematics.com` a superadmin, matched by lower-cased email;
+`down()` turns every superadmin back into an admin).
+
+**Superadmin.** `User::ROLE_SUPERADMIN`; `isAdmin()` is true for it, so every
+admin check holds. **Query admins with `User::ADMIN_ROLES` or the `admins()`
+scope, never `where('role', ROLE_ADMIN)`**: four places did and were changed.
+`hasPermission()` answers yes for a superadmin, which is how every right
+(Descript included) comes with the role. Only a superadmin is offered the
+role (`assignableRoleLabels()`, plus an `in()` rule against a forged request);
+`UserResource::getEloquentQuery()` hides superadmins from ordinary admins and
+`UserPolicy` refuses them view/update/delete. A superadmin cannot take the role
+off themselves (field disabled and not dehydrated).
+
+**Security log.** `App\Actions\RecordSecurityEvent` is the only writer:
+- failed sign-ins: the `Failed` auth event (both login pages), email kept,
+  never the password;
+- lockouts: `App\Filament\Auth\Login` (Filament's login, registered with
+  `->login(Login::class)`; kept outside `Filament/Pages` so discovery does not
+  register it twice) records when its rate limit fires, and a 429 on
+  `/login` or `/admin/login` counts as one;
+- tampered: Livewire's locked-property, checksum, method/property-not-found
+  exceptions, and a `TypeError` thrown in `vendor/` during a Livewire request.
+  **Caught in a `report` callback, not `render`**: Livewire answers the
+  locked-property one with its own 419 in production, so it never reaches a
+  render callback;
+- expired (419) and throttled (429): a `render` callback (they are never
+  reported).
+
+No scheduler runs on the server, so the recorder also clears events older
+than 90 days (once a day, `Cache::add`) and sends the bell alert (20 events
+from one address in an hour, once an hour per address) to everyone with
+`canViewSecurityLog()`: superadmins, and admins with `security.view`.
+
+**Fixed on the way (critical):** the student `/login` had **no rate limit**,
+so it bypassed the panel's 5-a-minute limit for every account, admins
+included. Now `throttle:10,1`.
+
+Strings `admin_pages.security.*`, `labels.security_event.*`,
+`labels.role.superadmin` and three `admin_people.users.*` keys in six
+languages. Panel theme rebuilt (`npm run build`).
 
 ### 2026-11-30 — Staff final-quiz preview made visible
 

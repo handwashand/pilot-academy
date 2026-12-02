@@ -43,9 +43,18 @@ return [
     ],
 
     'role' => [
+        'superadmin' => 'Суперадминистратор',
         'admin' => 'Администратор',
         'creator' => 'Автор',
         'learner' => 'Обучающийся',
+    ],
+
+    'security_event' => [
+        'failed_login' => 'Неудачный вход',
+        'lockout' => 'Вход заблокирован',
+        'tampered' => 'Подделанный запрос',
+        'expired' => 'Страница устарела',
+        'throttled' => 'Слишком много запросов',
     ],
 
     'certificate' => [
