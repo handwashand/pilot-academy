@@ -26,6 +26,7 @@ Add a new entry here whenever something visible to admins or students changes.
 
 ### Added
 
+- **A note when a video is not in your language** (7 December 2026). A student reading the academy in Spanish, Portuguese or another language, on a lesson whose video has no dub or version in that language, now sees a line under the player saying so ("This video isn't available in Español yet, so it plays in English.") instead of an English video with no explanation.
 - **Superadmin role** (2 December 2026). A superadmin can do everything an admin can, has every extra permission without ticking it, and is the only one who can make or remove another superadmin. Ordinary admins do not see superadmins in **Users**.
 - **Settings → Security** (2 December 2026). See failed sign-ins, lockouts, tampered requests, expired pages and rate-limited requests, with the busiest internet addresses and when they were active. A bell alert arrives when one address makes 20 suspicious requests within an hour. Events are kept 90 days; passwords are never stored. Superadmins see it, and admins given **View the security log**.
 - **Leave the page while a video is dubbed** (2 December 2026). After **Start translation** the window closes at once and the dub carries on in the background while the panel is in use; you no longer need to keep pressing **Check progress**.

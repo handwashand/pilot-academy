@@ -161,6 +161,7 @@ return [
         'download_video' => 'تنزيل الفيديو',
         'original_audio' => 'تشغيل الصوت الأصلي',
         'translated_audio' => 'تشغيل الصوت المترجم',
+        'video_not_in_language' => 'هذا الفيديو غير متاح بعد باللغة :language، لذا يُعرض باللغة :original.',
         'playback_speed' => 'سرعة التشغيل',
         'speed_normal' => 'عادية',
         'transcript' => 'النص المكتوب',

@@ -146,6 +146,7 @@ return [
         'download_video' => 'Télécharger la vidéo',
         'original_audio' => 'Écouter l’audio d’origine',
         'translated_audio' => 'Écouter l’audio traduit',
+        'video_not_in_language' => 'Cette vidéo n’est pas encore disponible en :language, elle est donc lue en :original.',
         'playback_speed' => 'Vitesse de lecture',
         'speed_normal' => 'Normale',
         'transcript' => 'Transcription',

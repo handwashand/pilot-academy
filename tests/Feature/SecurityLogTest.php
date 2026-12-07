@@ -7,6 +7,8 @@ use App\Filament\Auth\Login;
 use App\Filament\Pages\SecurityLog;
 use App\Models\SecurityEvent;
 use App\Models\User;
+use Error;
+use Illuminate\Contracts\Debug\ExceptionHandler;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Cache;
@@ -14,8 +16,11 @@ use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Str;
 use Livewire\Features\SupportLockedProperties\CannotUpdateLockedPropertyException;
 use Livewire\Livewire;
+use ReflectionProperty;
 use RuntimeException;
 use Tests\TestCase;
+use Throwable;
+use TypeError;
 
 /**
  * Settings → Security: failed sign-ins and refused requests are written,
@@ -97,6 +102,61 @@ class SecurityLogTest extends TestCase
         $this->get('/_security/bug')->assertStatus(500);
 
         $this->assertSame(SecurityEvent::TYPE_TAMPERED, SecurityEvent::sole()->type);
+    }
+
+    /**
+     * Reports $e as if during $request and says whether reporting carried on
+     * past the security hook, to where Sentry and the log file sit.
+     */
+    private function reachesSentry(Throwable $e, Request $request): bool
+    {
+        $this->app->instance('request', $request);
+        $reached = false;
+        app(ExceptionHandler::class)->reportable(function (Throwable $reported) use (&$reached): void {
+            $reached = true;
+        });
+
+        report($e);
+
+        return $reached;
+    }
+
+    private function livewireRequest(string $host): Request
+    {
+        return Request::create("https://{$host}/livewire/update", 'POST', server: ['HTTP_X_LIVEWIRE' => '1']);
+    }
+
+    private function typeErrorInVendor(): TypeError
+    {
+        $error = new TypeError('Argument #1 ($notification) must be of type array, int given');
+        $file = new ReflectionProperty(Error::class, 'file');
+        $file->setValue($error, base_path('vendor/filament/notifications/src/Collection.php'));
+
+        return $error;
+    }
+
+    public function test_a_forged_request_is_kept_out_of_sentry_but_recorded(): void
+    {
+        $this->assertFalse($this->reachesSentry(
+            new CannotUpdateLockedPropertyException('discoveredSchemaNames'),
+            $this->livewireRequest('67.207.166.58'),
+        ));
+        $this->assertSame(SecurityEvent::TYPE_TAMPERED, SecurityEvent::sole()->type);
+    }
+
+    public function test_an_ordinary_error_still_reaches_sentry(): void
+    {
+        $this->assertTrue($this->reachesSentry(new RuntimeException('Our own bug'), $this->livewireRequest('localhost')));
+        $this->assertSame(0, SecurityEvent::count());
+    }
+
+    public function test_a_type_error_reaches_sentry_on_our_own_domain_but_not_from_a_bare_address(): void
+    {
+        config(['app.url' => 'https://academy.example.test']);
+
+        $this->assertTrue($this->reachesSentry($this->typeErrorInVendor(), $this->livewireRequest('academy.example.test')));
+        $this->assertFalse($this->reachesSentry($this->typeErrorInVendor(), $this->livewireRequest('67.207.166.58')));
+        $this->assertSame(2, SecurityEvent::where('type', SecurityEvent::TYPE_TAMPERED)->count());
     }
 
     // One signed-in user per test: AuthenticateSession pins the session to the first.

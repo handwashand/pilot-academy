@@ -146,6 +146,7 @@ return [
         'download_video' => 'Скачать видео',
         'original_audio' => 'Оригинальная озвучка',
         'translated_audio' => 'Переведённая озвучка',
+        'video_not_in_language' => 'Это видео пока недоступно на языке «:language», поэтому оно воспроизводится на языке «:original».',
         'playback_speed' => 'Скорость воспроизведения',
         'speed_normal' => 'Обычная',
         'transcript' => 'Расшифровка',

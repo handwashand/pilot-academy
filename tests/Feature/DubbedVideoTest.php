@@ -91,6 +91,35 @@ class DubbedVideoTest extends TestCase
             ->assertDontSee(self::DUB, false);
     }
 
+    public function test_a_reader_whose_language_has_no_dub_is_told_why_it_plays_in_english(): void
+    {
+        $lesson = $this->lessonWithFrenchDub();
+
+        $this->withSession(['locale' => 'es'])->get($this->page($lesson))
+            ->assertOk()
+            ->assertSee('data-video-language-note', false)
+            ->assertSee('Este video aún no está disponible en Español, así que se reproduce en English.');
+    }
+
+    public function test_a_youtube_video_with_no_version_in_the_language_says_so_too(): void
+    {
+        $lesson = Lesson::first();
+        $lesson->update(['video_sources' => [['type' => 'youtube', 'youtube_url' => 'https://www.youtube.com/watch?v=dQw4w9WgXcQ']]]);
+
+        $this->withSession(['locale' => 'pt'])->get($this->page($lesson->fresh()))
+            ->assertOk()
+            ->assertSee('Este vídeo ainda não está disponível em Português');
+    }
+
+    public function test_no_note_when_the_video_is_in_the_readers_language_or_they_chose_the_original(): void
+    {
+        $lesson = $this->lessonWithFrenchDub();
+
+        $this->get($this->page($lesson))->assertOk()->assertDontSee('data-video-language-note', false);
+        $this->withSession(['locale' => 'fr'])->get($this->page($lesson))->assertOk()->assertDontSee('data-video-language-note', false);
+        $this->withSession(['locale' => 'fr'])->get($this->page($lesson).'?audio=original')->assertOk()->assertDontSee('data-video-language-note', false);
+    }
+
     public function test_downloading_gives_the_version_being_watched(): void
     {
         $lesson = $this->lessonWithFrenchDub();

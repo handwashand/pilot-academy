@@ -464,6 +464,29 @@ Newest first.
 
 Newest first. Add to this every time.
 
+### 2026-12-07 — "Not in your language" note under a video; scanner noise kept out of Sentry
+
+**Note under the video** (owner chose it after a lesson 1 video played
+English to a Spanish reader with no explanation; lesson 1 has no Spanish dub
+because Descript ran out of credits). `academy/lesson.blade.php` shows
+`academy.lesson.video_not_in_language` (six languages, native language names
+from the layout's `$locale['available']`) under an uploaded video with no dub,
+or a YouTube video with no language version, when the page language is not
+the lesson's `contentLanguageCode()`. Not shown when a dub plays or the reader
+asked for `?audio=original`. Learner guides (five; the Arabic one has no dub
+line to extend) and the changelog updated.
+
+**Sentry.** PILOT-ACADEMY-6, -7 and -8 are the scanner on the bare IP
+(`https://67.207.166.58/livewire-…/update`), every event. Since 2026-12-02
+each is already a **tampered** row in Settings → Security, but the report hook
+let it carry on to Sentry as well. The hook in `bootstrap/app.php` now sits
+**above** `Integration::handles` and returns `false` for a tampered request,
+which stops Sentry and the log file. One exception: a vendor `TypeError` in a
+Livewire request on our own domain (`APP_URL`'s host) still goes on, because
+there it could be a real bug. Resolve the three issues once this is deployed.
+**Order matters:** Laravel runs report callbacks in the order added, and
+Sentry is one of them.
+
 ### 2026-12-02 — Descript: in the background, one video at a time, Latin American Spanish
 
 Owner's requests, same day, after Spanish dubs for course 1 on production

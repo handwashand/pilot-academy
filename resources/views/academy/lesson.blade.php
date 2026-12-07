@@ -56,6 +56,16 @@
                 // One saved position per lesson, so only the first uploaded
                 // video resumes where the student left off and remembers it.
                 $resumeIndex = collect($videoEntries)->search(fn (array $entry): bool => ($entry['type'] ?? '') === 'upload' && filled($entry['video_path'] ?? null));
+                // A reader of another language whose video has no dub or version
+                // in it is told so, rather than left wondering why it is English.
+                $videoLanguage = $lesson->contentLanguageCode();
+                $languageNames = collect($locale['available'] ?? [])->pluck('native_name', 'code');
+                $notInLanguage = app()->getLocale() !== $videoLanguage
+                    ? __t('academy.lesson.video_not_in_language', [
+                        'language' => $languageNames[app()->getLocale()] ?? strtoupper(app()->getLocale()),
+                        'original' => $languageNames[$videoLanguage] ?? strtoupper($videoLanguage),
+                    ])
+                    : null;
             @endphp
             @if(! empty($videoEntries))
                 @foreach($videoEntries as $videoIndex => $video)
@@ -108,6 +118,9 @@
                                 </a>
                             @endif
                         </div>
+                        @if(! $dub && $notInLanguage)
+                            <p class="mt-2 text-sm text-slate-500" data-video-language-note>{{ $notInLanguage }}</p>
+                        @endif
 
                         @php
                             $positionRoute = $remembersPosition
@@ -218,6 +231,8 @@
                                         {{ __t($playsVersion ? 'academy.lesson.original_audio' : 'academy.lesson.translated_audio') }}
                                     </a>
                                 </div>
+                            @elseif($notInLanguage)
+                                <p class="mt-2 text-sm text-slate-500" data-video-language-note>{{ $notInLanguage }}</p>
                             @endif
                         @endif
                     @endif

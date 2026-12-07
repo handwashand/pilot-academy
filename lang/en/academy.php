@@ -157,6 +157,7 @@ return [
         'download_video' => 'Download video',
         'original_audio' => 'Play original audio',
         'translated_audio' => 'Play translated audio',
+        'video_not_in_language' => 'This video isn’t available in :language yet, so it plays in :original.',
         'playback_speed' => 'Playback speed',
         'speed_normal' => 'Normal',
         'transcript' => 'Transcript',
